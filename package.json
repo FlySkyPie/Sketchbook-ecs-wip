@@ -42,6 +42,7 @@
     "webpack-merge": "^4.2.2"
   },
   "dependencies": {
+    "cannon-es": "^0.20.0",
     "dat.gui": "^0.7.9",
     "jquery": "^3.6.0",
     "lodash": "^4.17.21",

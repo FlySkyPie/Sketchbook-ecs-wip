@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import * as CANNON from 'cannon';
+import * as CANNON from 'cannon-es';
 import Swal from 'sweetalert2';
-import * as $ from 'jquery';
+import $ from 'jquery';
 import * as GUI from 'dat.gui';
 
 import { CameraOperator } from '../core/CameraOperator';
@@ -357,7 +357,7 @@ export class World
 								let phys = new BoxCollider({size: new THREE.Vector3(child.scale.x, child.scale.y, child.scale.z)});
 								phys.body.position.copy(Utils.cannonVector(child.position));
 								phys.body.quaternion.copy(Utils.cannonQuat(child.quaternion));
-								phys.body.computeAABB();
+								phys.body.updateAABB();
 
 								phys.body.shapes.forEach((shape) => {
 									shape.collisionFilterMask = ~CollisionGroups.TrimeshColliders;
