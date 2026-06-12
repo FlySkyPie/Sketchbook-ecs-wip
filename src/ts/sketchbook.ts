@@ -1,2 +1,5 @@
+import { World } from './world/World';
+
 import '../css/main.css';
-export { World } from './world/World';
+const world = new World('build/assets/world.glb');
+// export { World } from './world/World';

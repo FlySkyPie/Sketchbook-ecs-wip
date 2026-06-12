@@ -14,7 +14,8 @@
   "main": "build/sketchbook.min.js",
   "types": "build/types/sketchbook.d.ts",
   "scripts": {
-    "dev": "webpack-dev-server --config webpack.dev.js",
+    "dev": "vite",
+    "legacy:dev": "webpack-dev-server --config webpack.dev.js",
     "build": "webpack --config webpack.prod.js"
   },
   "repository": {
@@ -44,6 +45,7 @@
     "lodash": "^4.17.21",
     "sweetalert2": "^9.17.2",
     "three": "0.113.0",
-    "three-csm": "1.0.2"
+    "three-csm": "1.0.2",
+    "vite": "^8.0.16"
   }
 }
