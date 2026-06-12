@@ -154,10 +154,6 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		this.raycastBox = new THREE.Mesh(boxGeo, boxMat);
 		this.raycastBox.visible = false;
 
-		// Physics pre/post step callback bindings
-		this.characterCapsule.body.preStep = (body: CANNON.Body) => { this.physicsPreStep(body, this); };
-		this.characterCapsule.body.postStep = (body: CANNON.Body) => { this.physicsPostStep(body, this); };
-
 		// States
 		this.setState(new Idle(this));
 	}
@@ -957,6 +953,9 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			{
 				world.sky.csm.setupMaterial(mat);
 			});
+
+			world.physicsWorld.addEventListener('preStep',this.handlePreStep);
+			world.physicsWorld.addEventListener('postStep',this.handlePostStep);
 		}
 	}
 
@@ -973,6 +972,9 @@ export class Character extends THREE.Object3D implements IWorldEntity
 				world.inputManager.inputReceiver = undefined;
 			}
 
+			world.physicsWorld.removeEventListener('preStep',this.handlePreStep);
+			world.physicsWorld.removeEventListener('postStep',this.handlePostStep);
+
 			this.world = undefined;
 
 			// Remove from characters
@@ -984,6 +986,26 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			// Remove visuals
 			world.graphicsWorld.remove(this);
 			world.graphicsWorld.remove(this.raycastBox);
+			
 		}
 	}
+
+	private handlePreStep = (body: CANNON.Body) => {
+		// hack fix for now
+		try {
+			this.physicsPreStep(body, this);
+		} catch (error) {
+
+		}
+	};
+
+	private handlePostStep = (body: CANNON.Body) => {
+		// hack fix for now
+		try {
+			this.physicsPostStep(body, this);
+		} catch (error) {
+
+		}
+	};
+
 }
