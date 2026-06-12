@@ -24,11 +24,6 @@
         "noUnusedParameters": true,
         // "erasableSyntaxOnly": true,
         "noFallthroughCasesInSwitch": true,
-        "declaration": true,
-        "paths": {
-            "cannon": [
-                "./src/lib/cannon/cannon"
-            ]
-        }
+        "declaration": true
     }
 }
