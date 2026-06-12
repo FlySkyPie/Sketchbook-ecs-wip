@@ -990,19 +990,19 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		}
 	}
 
-	private handlePreStep = (body: CANNON.Body) => {
+	private handlePreStep = () => {
 		// hack fix for now
 		try {
-			this.physicsPreStep(body, this);
+			this.physicsPreStep(this.characterCapsule.body, this);
 		} catch (error) {
 
 		}
 	};
 
-	private handlePostStep = (body: CANNON.Body) => {
+	private handlePostStep = () => {
 		// hack fix for now
 		try {
-			this.physicsPostStep(body, this);
+			this.physicsPostStep(this.characterCapsule.body, this);
 		} catch (error) {
 
 		}
