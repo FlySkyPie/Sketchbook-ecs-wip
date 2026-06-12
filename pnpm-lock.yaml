@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      dat.gui:
+        specifier: ^0.7.9
+        version: 0.7.9
       jquery:
         specifier: ^3.6.0
         version: 3.7.1
@@ -27,6 +30,9 @@ importers:
         specifier: ^8.0.16
         version: 8.0.16(@types/node@25.9.3)
     devDependencies:
+      '@types/dat.gui':
+        specifier: ^0.7.13
+        version: 0.7.13
       '@types/jquery':
         specifier: ^3.5.5
         version: 3.5.34
@@ -181,6 +187,9 @@ packages:
 
   '@tybys/wasm-util@0.10.2':
     resolution: {integrity: sha512-RoBvJ2X0wuKlWFIjrwffGw1IqZHKQqzIchKaadZZfnNpsAYp2mM0h36JtPCjNDAHGgYez/15uMBpfGwchhiMgg==}
+
+  '@types/dat.gui@0.7.13':
+    resolution: {integrity: sha512-LmG4Pr0mbsB/1WVttf8xaHx45BvSBDGY5D9+0/9AZCbI4vvOguwBHZdKyJMxt5Yst8+icRSHKmr7ClV2u5ZtDA==}
 
   '@types/glob@7.2.0':
     resolution: {integrity: sha512-ZUxbzKl0IfJILTS6t7ip5fQQM/J3TJYubDm3nMbgubNNYS62eXeUpoLUC8/7fJNiFYHTrGPQn7hspDUzIHX3UA==}
@@ -636,6 +645,9 @@ packages:
 
   cyclist@1.0.2:
     resolution: {integrity: sha512-0sVXIohTfLqVIW3kb/0n6IiWF3Ifj5nm2XaSrLq2DI6fKIGa2fYAZdk917rUneaeLVpYfFcyXE2ft0fe3remsA==}
+
+  dat.gui@0.7.9:
+    resolution: {integrity: sha512-sCNc1OHobc+Erc1HqiswYgHdVNpSJUlk/Hz8vzOCsER7rl+oF/4+v8GXFUyCgtXpoCX6+bnmg07DedLvBLwYKQ==}
 
   debug@2.6.9:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
@@ -2578,6 +2590,8 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@types/dat.gui@0.7.13': {}
+
   '@types/glob@7.2.0':
     dependencies:
       '@types/minimatch': 6.0.0
@@ -3187,6 +3201,8 @@ snapshots:
   cssesc@3.0.0: {}
 
   cyclist@1.0.2: {}
+
+  dat.gui@0.7.9: {}
 
   debug@2.6.9(supports-color@6.1.0):
     dependencies:

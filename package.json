@@ -29,6 +29,7 @@
   },
   "homepage": "https://github.com/swift502/Sketchbook",
   "devDependencies": {
+    "@types/dat.gui": "^0.7.13",
     "@types/jquery": "^3.5.5",
     "@types/lodash": "^4.14.168",
     "css-loader": "^3.6.0",
@@ -41,6 +42,7 @@
     "webpack-merge": "^4.2.2"
   },
   "dependencies": {
+    "dat.gui": "^0.7.9",
     "jquery": "^3.6.0",
     "lodash": "^4.17.21",
     "sweetalert2": "^9.17.2",
