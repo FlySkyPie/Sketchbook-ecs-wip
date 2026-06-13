@@ -34,16 +34,27 @@ export class LegacyWorldSystem implements ISystem {
         this.world.render(this.world);
 
         for (const event of this.eventQuery) {
-            /**
-             * @todo implement it by calling methods in World.
-             */
-            if (event.eventKind === 'update-time-scale') { }
-            if (event.eventKind === 'update-sun-elevation') { }
-            if (event.eventKind === 'update-sun-rotation') { }
-            if (event.eventKind === 'update-shadows') { }
-            if (event.eventKind === 'update-pointer-lock') { }
-            if (event.eventKind === 'update-mouse-sensitivity') { }
-            if (event.eventKind === 'update-debug-physics') { }
+            if (event.eventKind === 'update-time-scale') {
+                this.world.updateTimeScale(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-sun-elevation') {
+                this.world.updateSunElevation(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-sun-rotation') {
+                this.world.updateSunRotation(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-shadows') {
+                this.world.updateShadows(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-pointer-lock') {
+                this.world.updatePointerLock(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-mouse-sensitivity') {
+                this.world.updateMouseSensitivity(event.eventPaylod);
+            }
+            if (event.eventKind === 'update-debug-physics') {
+                this.world.updateDebugPhysics(event.eventPaylod);
+            }
         }
     }
 
