@@ -251,7 +251,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		}
 		else
 		{
-			this.world.physicsWorld.remove(this.characterCapsule.body);
+			this.world.physicsWorld.removeBody(this.characterCapsule.body);
 		}
 	}
 
@@ -995,7 +995,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		try {
 			this.physicsPreStep(this.characterCapsule.body, this);
 		} catch (error) {
-
+			console.error(error);
 		}
 	};
 
@@ -1004,7 +1004,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		try {
 			this.physicsPostStep(this.characterCapsule.body, this);
 		} catch (error) {
-
+			console.error(error);
 		}
 	};
 

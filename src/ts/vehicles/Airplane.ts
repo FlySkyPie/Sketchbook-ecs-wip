@@ -41,6 +41,10 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 
 		this.readAirplaneData(gltf);
 
+		/**
+		 * @todo 'cannon-es' not longer support callback, use `world.addEventListener` instead,
+		 * Check how `Car.ts` handle it.
+		 */
 		this.collision.preStep = (body: CANNON.Body) => { this.physicsPreStep(body, this); };
 
 		this.actions = {
