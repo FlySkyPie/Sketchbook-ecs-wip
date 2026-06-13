@@ -4,7 +4,6 @@ import type{ Entity } from '../../domain/entities';
 
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
-import { UIManager } from './UIManager';
 import { Scenario } from '../world/Scenario';
 import Swal from 'sweetalert2';
 import { World } from '../world/World';
@@ -24,7 +23,7 @@ export class LoadingManager
 		this.gltfLoader = new GLTFLoader();
 
 		this.world.setTimeScale(0);
-		UIManager.setUserInterfaceVisible(false);
+		this.event.add({eventKind:'hud-visible',eventPaylod:false})
 		this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: true })
 	}
 
@@ -72,7 +71,7 @@ export class LoadingManager
 			}
 			else
 			{
-				UIManager.setUserInterfaceVisible(true);
+				this.event.add({eventKind:'hud-visible',eventPaylod:true})
 			}
 
 			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false })
@@ -94,7 +93,7 @@ export class LoadingManager
 					buttonsStyling: false,
 					onClose: () => {
 						this.world.setTimeScale(1);
-						UIManager.setUserInterfaceVisible(true);
+						this.event.add({eventKind:'hud-visible',eventPaylod:true})
 					}
 				});
 			};
