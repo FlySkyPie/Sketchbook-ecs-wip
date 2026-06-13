@@ -5,6 +5,7 @@ import { World } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
 import type { Entity } from '../../domain/entities';
+import type { ControlItem } from '../../domain/interfaces/control-item';
 
 @injectable()
 export class HudSystem implements ISystem {
@@ -14,8 +15,8 @@ export class HudSystem implements ISystem {
         @named('store')
         store: World<Entity>,
     ) {
-		// UI
-		$(`	<div id="ui-container" style="display: none;">
+        // UI
+        $(`	<div id="ui-container" style="display: none;">
 				<div class="github-corner">
 					<a href="https://github.com/swift502/Sketchbook" target="_blank" title="Fork me on GitHub">
 						<svg viewbox="0 0 100 100" fill="currentColor">
@@ -45,6 +46,9 @@ export class HudSystem implements ISystem {
             if (event.eventKind === 'hud-visible') {
                 this.setUserInterfaceVisible(event.eventPaylod);
             }
+            if (event.eventKind === 'update-control-hud') {
+                this.updateControls(event.eventPaylod);
+            }
         }
     }
 
@@ -52,5 +56,22 @@ export class HudSystem implements ISystem {
 
     private setUserInterfaceVisible(value: boolean): void {
         document.getElementById('ui-container')!.style.display = value ? 'block' : 'none';
+    }
+
+    private updateControls(controls: ControlItem[]): void {
+        let html = '';
+        html += '<h2 class="controls-title">Controls:</h2>';
+
+        controls.forEach((row) => {
+            html += '<div class="ctrl-row">';
+            row.keys.forEach((key) => {
+                if (key === '+' || key === 'and' || key === 'or' || key === '&') html += '&nbsp;' + key + '&nbsp;';
+                else html += '<span class="ctrl-key">' + key + '</span>';
+            });
+
+            html += '<span class="ctrl-desc">' + row.desc + '</span></div>';
+        });
+
+        document.getElementById('controls')!.innerHTML = html;
     }
 }

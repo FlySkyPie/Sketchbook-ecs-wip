@@ -8,10 +8,11 @@ import type { UpdateShadows } from "../events/update-shadows";
 import type { UpdatePointerLock } from "../events/update-pointer-lock";
 import type { UpdateMouseSensitivity } from "../events/update-mouse-sensitivity";
 import type { UpdateDebugPhysics } from "../events/update-debug-physics";
-
+import type { UpdateControlHud } from "../events/update-control-hud";
 
 
 export type Entity =
+    | UpdateControlHud
     | HudVisible
     | LoadingScreenVisible
     | StatsUiVisible

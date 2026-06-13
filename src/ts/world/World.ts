@@ -459,21 +459,10 @@ export class World
 
 	public updateControls(controls: any): void
 	{
-		let html = '';
-		html += '<h2 class="controls-title">Controls:</h2>';
-
-		controls.forEach((row) =>
-		{
-			html += '<div class="ctrl-row">';
-			row.keys.forEach((key) => {
-				if (key === '+' || key === 'and' || key === 'or' || key === '&') html += '&nbsp;' + key + '&nbsp;';
-				else html += '<span class="ctrl-key">' + key + '</span>';
-			});
-
-			html += '<span class="ctrl-desc">' + row.desc + '</span></div>';
-		});
-
-		document.getElementById('controls').innerHTML = html;
+		this.event.add({
+			eventKind:'update-control-hud',
+			eventPaylod:controls,
+		})
 	}
 
 	private generateHTML(): void
