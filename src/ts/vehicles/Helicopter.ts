@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import * as Utils from '../core/FunctionLibrary';
+import _ from 'lodash';
 
 import { Vehicle } from './Vehicle';
 import { IControllable } from '../interfaces/IControllable';
@@ -20,12 +21,6 @@ export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 		super(gltf);
 
 		this.readHelicopterData(gltf);
-
-		/**
-		 * @todo 'cannon-es' not longer support callback, use `world.addEventListener` instead,
-		 * Check how `Car.ts` handle it.
-		 */
-		this.collision.preStep = (body: CANNON.Body) => { this.physicsPreStep(body, this); };
 
 		this.actions = {
 			'ascend': new KeyBinding('ShiftLeft'),
@@ -253,4 +248,24 @@ export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 			},
 		]);
 	}
+
+	public override addToWorld(world: World): void
+	{
+		super.addToWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.addEventListener('preStep', this.handlePreStep);
+		}
+	}
+
+	public override removeFromWorld(world: World): void
+	{
+		super.removeFromWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.removeEventListener('preStep', this.handlePreStep);
+		}
+	}
+
+	private handlePreStep = () => { this.physicsPreStep(this.collision, this); };
 }
