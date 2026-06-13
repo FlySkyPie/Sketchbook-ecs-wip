@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
+import _ from 'lodash';
 
 import { Vehicle } from './Vehicle';
 import { IControllable } from '../interfaces/IControllable';
@@ -8,6 +9,7 @@ import { KeyBinding } from '../core/KeyBinding';
 import { SpringSimulator } from '../physics/spring_simulation/SpringSimulator';
 import * as Utils from '../core/FunctionLibrary';
 import { EntityType } from '../enums/EntityType';
+import { World } from '../world/World';
 
 export class Airplane extends Vehicle implements IControllable, IWorldEntity
 {
@@ -40,12 +42,6 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 		});
 
 		this.readAirplaneData(gltf);
-
-		/**
-		 * @todo 'cannon-es' not longer support callback, use `world.addEventListener` instead,
-		 * Check how `Car.ts` handle it.
-		 */
-		this.collision.preStep = (body: CANNON.Body) => { this.physicsPreStep(body, this); };
 
 		this.actions = {
 			'throttle': new KeyBinding('ShiftLeft'),
@@ -419,4 +415,22 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 			},
 		]);
 	}
+
+	public override addToWorld(world: World): void {
+		super.addToWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.addEventListener('preStep', this.handlePreStep);
+		}
+	}
+
+	public override removeFromWorld(world: World): void {
+		super.removeFromWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.removeEventListener('preStep', this.handlePreStep);
+		}
+	}
+
+	private handlePreStep = () => { this.physicsPreStep(this.collision, this); };
 }
