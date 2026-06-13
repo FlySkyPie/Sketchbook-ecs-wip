@@ -1,7 +1,9 @@
-import { injectable } from 'inversify';
+import { inject, injectable, named } from 'inversify';
+import { World as Store } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
 import { World } from "../../ts/world/World";
+import { Entity } from '../../domain/entities';
 
 
 /**
@@ -10,8 +12,12 @@ import { World } from "../../ts/world/World";
 @injectable()
 export class LegacyWorldSystem implements ISystem {
     private world: World;
-    constructor() {
-        this.world = new World('assets/world.glb');
+    constructor(
+        @inject('Store')
+        @named('event')
+        event: Store<Entity>,
+    ) {
+        this.world = new World(event, 'assets/world.glb');
     }
 
     init(): Promise<void> | void {

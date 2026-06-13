@@ -1,16 +1,27 @@
 import "reflect-metadata/lite";
 import { Container } from 'inversify';
+import { World } from 'miniplex';
 
 import type { ISystem } from './domain/interfaces/system';
-import { LegacyWorldSystem } from './infrastructure/systems/legacy-world';
-
+import { LegacyWorldSystem } from './application/systems/legacy-world';
+import { StatsUiSystem } from "./application/systems/stats-ui";
 import { SystemManager } from './application/system-manager';
+import { PreSystem } from "./application/core/systems/pre";
+import { PostSystem } from "./application/core/systems/post";
+
 import './css/main.css';
 
 const container: Container = new Container();
 
 container.bind(SystemManager).toSelf();
-container.bind<ISystem>('System').to(LegacyWorldSystem);
+
+container.bind<World>("Store").to(World).inSingletonScope().whenNamed("store");
+container.bind<World>("Store").to(World).inSingletonScope().whenNamed("event");
+
+container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
+container.bind<ISystem>('System').to(LegacyWorldSystem).inSingletonScope();
+container.bind<ISystem>('System').to(StatsUiSystem).inSingletonScope();
+container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
 
 const manager: SystemManager = container.get(SystemManager);
 

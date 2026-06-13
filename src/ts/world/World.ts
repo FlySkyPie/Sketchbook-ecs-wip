@@ -3,12 +3,15 @@ import * as CANNON from 'cannon-es';
 import Swal from 'sweetalert2';
 import $ from 'jquery';
 import * as GUI from 'dat.gui';
+import { World as Store } from 'miniplex';
 
 import { CameraOperator } from '../core/CameraOperator';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass';
 import { FXAAShader  } from 'three/examples/jsm/shaders/FXAAShader';
+
+import type { Entity } from '../../domain/entities';
 
 import { Detector } from '../../lib/utils/Detector';
 import { Stats } from '../../lib/utils/Stats';
@@ -37,7 +40,6 @@ export class World
 	public renderer: THREE.WebGLRenderer;
 	public camera: THREE.PerspectiveCamera;
 	public composer: any;
-	public stats: Stats;
 	public graphicsWorld: THREE.Scene;
 	public sky: Sky;
 	public physicsWorld: CANNON.World;
@@ -66,7 +68,7 @@ export class World
 
 	private lastScenarioID: string;
 
-	constructor(worldScenePath?: any)
+	constructor( private event: Store<Entity>, worldScenePath?: any,)
 	{
 		const scope = this;
 
@@ -142,8 +144,6 @@ export class World
 		this.sinceLastFrame = 0;
 		this.justRendered = false;
 
-		// Stats (FPS, Frame time, Memory)
-		this.stats = Stats();
 		// Create right panel GUI
 		this.createParamsGUI(scope);
 
@@ -281,10 +281,6 @@ export class World
 		let interval = 1 / 60;
 		this.sinceLastFrame += this.requestDelta + this.renderDelta + this.logicDelta;
 		this.sinceLastFrame %= interval;
-
-		// Stats end
-		this.stats.end();
-		this.stats.begin();
 
 		// Actual rendering with a FXAA ON/OFF switch
 		if (this.params.FXAA) this.composer.render();
@@ -607,7 +603,11 @@ export class World
 		settingsFolder.add(this.params, 'Debug_FPS')
 			.onChange((enabled) =>
 			{
-				UIManager.setFPSVisible(enabled);
+				// UIManager.setFPSVisible(enabled);
+				this.event.add({
+					eventKind: 'stats-ui-visible',
+					eventPaylod: enabled,
+				});
 			});
 
 		gui.open();
