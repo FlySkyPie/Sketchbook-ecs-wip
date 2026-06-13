@@ -189,8 +189,6 @@ export class World
 				buttonsStyling: false
 			});
 		}
-
-		this.render(this);
 	}
 
 	// Update
@@ -267,10 +265,6 @@ export class World
 	{
 		this.requestDelta = this.clock.getDelta();
 
-		requestAnimationFrame(() =>
-		{
-			world.render(world);
-		});
 
 		// Getting timeStep
 		let unscaledTimeStep = (this.requestDelta + this.renderDelta + this.logicDelta) ;

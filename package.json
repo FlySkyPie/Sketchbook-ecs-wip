@@ -36,8 +36,10 @@
   "dependencies": {
     "cannon-es": "^0.20.0",
     "dat.gui": "^0.7.9",
+    "inversify": "^8.1.0",
     "jquery": "^3.6.0",
     "lodash": "^4.17.21",
+    "reflect-metadata": "^0.2.2",
     "sweetalert2": "^9.17.2",
     "three": "0.113.0",
     "three-csm": "1.0.2",
