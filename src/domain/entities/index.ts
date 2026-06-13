@@ -1,13 +1,13 @@
 import type { HudVisible } from "../events/hud-visible";
 import type { LoadingScreenVisible } from "../events/loading-screen-visible";
 import type { StatsUiVisible } from "../events/stats-ui-visible";
-import type { TimeScale } from "../events/time-scale";
-import type { SunElevation } from "../events/sun-elevation";
-import type { SunRotation } from "../events/sun-rotation";
-import type { Shadows } from "../events/shadows";
-import type { PointerLock } from "../events/pointer-lock";
-import type { MouseSensitivity } from "../events/mouse-sensitivity";
-import type { DebugPhysics } from "../events/debug-physics";
+import type { UpdateTimeScale } from "../events/update-time-scale";
+import type { UpdateSunElevation } from "../events/update-sun-elevation";
+import type { UpdateSunRotation } from "../events/update-sun-rotation";
+import type { UpdateShadows } from "../events/update-shadows";
+import type { UpdatePointerLock } from "../events/update-pointer-lock";
+import type { UpdateMouseSensitivity } from "../events/update-mouse-sensitivity";
+import type { UpdateDebugPhysics } from "../events/update-debug-physics";
 
 
 
@@ -15,10 +15,10 @@ export type Entity =
     | HudVisible
     | LoadingScreenVisible
     | StatsUiVisible
-    | TimeScale
-    | SunElevation
-    | SunRotation
-    | Shadows
-    | PointerLock
-    | MouseSensitivity
-    | DebugPhysics;
+    | UpdateTimeScale
+    | UpdateSunElevation
+    | UpdateSunRotation
+    | UpdateShadows
+    | UpdatePointerLock
+    | UpdateMouseSensitivity
+    | UpdateDebugPhysics;
