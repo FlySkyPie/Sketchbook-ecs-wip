@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import Swal from 'sweetalert2';
-import $ from 'jquery';
 import * as GUI from 'dat.gui';
 import { World as Store } from 'miniplex';
 
@@ -14,7 +13,6 @@ import { FXAAShader  } from 'three/examples/jsm/shaders/FXAAShader';
 import type { Entity } from '../../domain/entities';
 
 import { Detector } from '../../lib/utils/Detector';
-import { Stats } from '../../lib/utils/Stats';
 import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
 import * as _ from 'lodash';
 
@@ -573,4 +571,13 @@ export class World
 
 		gui.open();
 	}
+
+	public updateTimeScale(value:number){
+		this.timeScaleTarget = value;
+	}
+
+	/**
+	 * @todo add method to update 'Sun_Elevation', 'Sun_Rotation', 'Shadows', 'Pointer_Lock',
+	 * 'Mouse_Sensitivity', 'Debug_Physics', 'Debug_FPS'
+	 */
 }
