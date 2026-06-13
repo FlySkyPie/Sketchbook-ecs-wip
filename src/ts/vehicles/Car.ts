@@ -1,4 +1,5 @@
 import * as CANNON from 'cannon-es';
+import * as _ from 'lodash';
 
 import { Vehicle } from './Vehicle';
 import { IControllable } from '../interfaces/IControllable';
@@ -46,8 +47,6 @@ export class Car extends Vehicle implements IControllable
 		});
 
 		this.readCarData(gltf);
-
-		this.collision.preStep = (body: CANNON.Body) => { this.physicsPreStep(body, this); };
 
 		this.actions = {
 			'throttle': new KeyBinding('KeyW'),
@@ -342,4 +341,22 @@ export class Car extends Vehicle implements IControllable
 			}
 		});
 	}
+
+	public override addToWorld(world: World): void	{
+		super.addToWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.addEventListener('preStep',this.handlePreStep);
+		}
+	}
+
+	public override removeFromWorld(world: World): void	{
+		super.removeFromWorld(world);
+		if (!_.includes(world.vehicles, this))
+		{
+			world.physicsWorld.removeEventListener('preStep',this.handlePreStep);
+		}
+	}
+
+	private handlePreStep = () => { this.physicsPreStep(this.collision, this); };
 }
