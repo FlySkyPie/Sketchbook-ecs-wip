@@ -15,8 +15,9 @@
   "types": "build/types/sketchbook.d.ts",
   "scripts": {
     "dev": "vite",
+    "build": "vite build",
     "legacy:dev": "webpack-dev-server --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js"
+    "legacy:build": "webpack --config webpack.prod.js"
   },
   "repository": {
     "type": "git",
