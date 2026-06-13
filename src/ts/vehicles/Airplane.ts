@@ -418,18 +418,12 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 
 	public override addToWorld(world: World): void {
 		super.addToWorld(world);
-		if (!_.includes(world.vehicles, this))
-		{
-			world.physicsWorld.addEventListener('preStep', this.handlePreStep);
-		}
+		world.physicsWorld.addEventListener('preStep', this.handlePreStep);
 	}
 
 	public override removeFromWorld(world: World): void {
 		super.removeFromWorld(world);
-		if (!_.includes(world.vehicles, this))
-		{
-			world.physicsWorld.removeEventListener('preStep', this.handlePreStep);
-		}
+		world.physicsWorld.removeEventListener('preStep', this.handlePreStep);
 	}
 
 	private handlePreStep = () => { this.physicsPreStep(this.collision, this); };
