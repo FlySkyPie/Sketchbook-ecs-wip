@@ -576,8 +576,63 @@ export class World
 		this.timeScaleTarget = value;
 	}
 
-	/**
-	 * @todo add method to update 'Sun_Elevation', 'Sun_Rotation', 'Shadows', 'Pointer_Lock',
-	 * 'Mouse_Sensitivity', 'Debug_Physics', 'Debug_FPS'
-	 */
+	public updateSunElevation(value: number): void
+	{
+		this.params.Sun_Elevation = value;
+		this.sky.phi = value;
+	}
+
+	public updateSunRotation(value: number): void
+	{
+		this.params.Sun_Rotation = value;
+		this.sky.theta = value;
+	}
+
+	public updateShadows(enabled: boolean): void
+	{
+		this.params.Shadows = enabled;
+		this.sky.csm.lights.forEach((light) => {
+			light.castShadow = enabled;
+		});
+	}
+
+	public updatePointerLock(enabled: boolean): void
+	{
+		this.params.Pointer_Lock = enabled;
+		this.inputManager.setPointerLock(enabled);
+	}
+
+	public updateMouseSensitivity(value: number): void
+	{
+		this.params.Mouse_Sensitivity = value;
+		this.cameraOperator.setSensitivity(value, value * 0.8);
+	}
+
+	public updateDebugPhysics(enabled: boolean): void
+	{
+		this.params.Debug_Physics = enabled;
+		if (enabled)
+		{
+			this.cannonDebugRenderer = new CannonDebugRenderer( this.graphicsWorld, this.physicsWorld );
+		}
+		else
+		{
+			this.cannonDebugRenderer.clearMeshes();
+			this.cannonDebugRenderer = undefined;
+		}
+
+		this.characters.forEach((char) =>
+		{
+			char.raycastBox.visible = enabled;
+		});
+	}
+
+	public updateDebugFPS(enabled: boolean): void
+	{
+		this.params.Debug_FPS = enabled;
+		this.event.add({
+			eventKind: 'stats-ui-visible',
+			eventPaylod: enabled,
+		});
+	}
 }
