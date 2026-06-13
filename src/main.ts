@@ -10,6 +10,7 @@ import { PreSystem } from "./application/core/systems/pre";
 import { PostSystem } from "./application/core/systems/post";
 import { LoadingScreenSystem } from "./application/systems/loading-screen";
 import { HudSystem } from "./application/systems/hud";
+import { DatMenuSystem } from "./application/systems/dat-menu";
 
 import './css/main.css';
 
@@ -23,6 +24,7 @@ container.bind<World>("Store").to(World).inSingletonScope().whenNamed("event");
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
+container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LegacyWorldSystem).inSingletonScope();
 container.bind<ISystem>('System').to(StatsUiSystem).inSingletonScope();
 container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
