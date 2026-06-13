@@ -155,7 +155,7 @@ export class World
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
 		{
-			let loadingManager = new LoadingManager(this);
+			let loadingManager = new LoadingManager(this, this.event);
 			loadingManager.onFinishedCallback = () =>
 			{
 				this.update(1, 1);
@@ -181,7 +181,7 @@ export class World
 		else
 		{
 			UIManager.setUserInterfaceVisible(true);
-			UIManager.setLoadingScreenVisible(false);
+			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false });
 			Swal.fire({
 				icon: 'success',
 				title: 'Hello world!',
@@ -398,7 +398,7 @@ export class World
 		this.clearEntities();
 
 		// Launch default scenario
-		if (!loadingManager) loadingManager = new LoadingManager(this);
+		if (!loadingManager) loadingManager = new LoadingManager(this, this.event);
 		for (const scenario of this.scenarios) {
 			if (scenario.id === scenarioID || scenario.spawnAlways) {
 				scenario.launch(loadingManager, this);
@@ -472,25 +472,6 @@ export class World
 
 	private generateHTML(): void
 	{
-		// Fonts
-		$('head').append('<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">');
-		$('head').append('<link href="https://fonts.googleapis.com/css2?family=Solway:wght@400;500;700&display=swap" rel="stylesheet">');
-		$('head').append('<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">');
-
-		// Loader
-		$(`	<div id="loading-screen">
-				<div id="loading-screen-background"></div>
-				<h1 id="main-title" class="sb-font">Sketchbook 0.4</h1>
-				<div class="cubeWrap">
-					<div class="cube">
-						<div class="faces1"></div>
-						<div class="faces2"></div>     
-					</div> 
-				</div> 
-				<div id="loading-text">Loading...</div>
-			</div>
-		`).appendTo('body');
-
 		// UI
 		$(`	<div id="ui-container" style="display: none;">
 				<div class="github-corner">

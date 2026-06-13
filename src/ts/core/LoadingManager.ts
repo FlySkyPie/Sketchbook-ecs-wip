@@ -1,3 +1,7 @@
+import { World as Store } from 'miniplex';
+
+import type{ Entity } from '../../domain/entities';
+
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
 import { UIManager } from './UIManager';
@@ -14,14 +18,14 @@ export class LoadingManager
 	private gltfLoader: GLTFLoader;
 	private loadingTracker: LoadingTrackerEntry[] = [];
 
-	constructor(world: World)
+	constructor(world: World, private event: Store<Entity>,)
 	{
 		this.world = world;
 		this.gltfLoader = new GLTFLoader();
 
 		this.world.setTimeScale(0);
 		UIManager.setUserInterfaceVisible(false);
-		UIManager.setLoadingScreenVisible(true);
+		this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: true })
 	}
 
 	public loadGLTF(path: string, onLoadingFinished: (gltf: any) => void): void
@@ -71,7 +75,7 @@ export class LoadingManager
 				UIManager.setUserInterfaceVisible(true);
 			}
 
-			UIManager.setLoadingScreenVisible(false);
+			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false })
 		}
 	}
 

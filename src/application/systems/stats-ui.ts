@@ -1,6 +1,6 @@
+import type { Query, With } from 'miniplex';
 import Stats from 'stats.js';
 import { World } from 'miniplex';
-import type { Query, With } from 'miniplex';
 import { inject, injectable, named } from 'inversify';
 
 import type { ISystem } from "../../domain/interfaces/system";
@@ -18,8 +18,8 @@ export class StatsUiSystem implements ISystem {
         store: World<Entity>,
     ) {
         const stats = new Stats();
-        for ( var i = 0; i < stats.dom.children.length; i ++ ) {
-
+        for (let i = 0; i < stats.dom.children.length; i++) {
+            /** @ts-ignore */
             stats.dom.children[i].style.display = 'inline-block';
         }
 
@@ -43,7 +43,6 @@ export class StatsUiSystem implements ISystem {
     }
     public update(time: number, delta: number): void {
         for (const event of this.eventQuery) {
-            console.log('event',event)
             if (event.eventKind === 'stats-ui-visible') {
                 this.setFPSVisible(event.eventPaylod);
             }

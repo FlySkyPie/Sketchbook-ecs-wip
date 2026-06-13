@@ -13,25 +13,17 @@ export class PreSystem implements ISystem {
         @inject('Store')
         @named('event')
         private event: World<Entity>,
-    ) {
-        console.log(store,event,store===event)
-    }
-    init(): Promise<void> | void {
-        /** Not Behavior */
-    }
-    preload(): Promise<void> | void {
-        /** Not Behavior */
-    }
-    create(): Promise<void> | void {
-        /** Not Behavior */
-    }
+    ) { }
+
+    init(): Promise<void> | void {/** Not Behavior */ }
+    preload(): Promise<void> | void {/** Not Behavior */ }
+    create(): Promise<void> | void {/** Not Behavior */ }
+
     update(time: number, delta: number): void {
         for (const event of this.event) {
             this.store.add(event);
             this.event.remove(event);
         }
     }
-    dispose(): Promise<void> | void {
-        /** Not Behavior */
-    }
+    dispose(): Promise<void> | void {/** Not Behavior */ }
 }
