@@ -2,6 +2,7 @@ import type { Query, With } from 'miniplex';
 import $ from 'jquery';
 import { inject, injectable, named } from 'inversify';
 import { World } from 'miniplex';
+import Swal from 'sweetalert2';
 
 import type { ISystem } from "../../domain/interfaces/system";
 import type { Entity } from '../../domain/entities';
@@ -14,6 +15,9 @@ export class HudSystem implements ISystem {
         @inject('Store')
         @named('store')
         store: World<Entity>,
+        @inject('Store')
+        @named('event')
+        private event: World<Entity>,
     ) {
         // UI
         $(`	<div id="ui-container" style="display: none;">
@@ -49,6 +53,9 @@ export class HudSystem implements ISystem {
             if (event.eventKind === 'update-control-hud') {
                 this.updateControls(event.eventPaylod);
             }
+            if (event.eventKind === 'display-alert') {
+                this.displayAlert(event.eventPaylod);
+            }
         }
     }
 
@@ -73,5 +80,40 @@ export class HudSystem implements ISystem {
         });
 
         document.getElementById('controls')!.innerHTML = html;
+    }
+
+    private displayAlert(type: 'webgl-warning' | 'welcome' | 'hello-world') {
+        switch (type) {
+            case 'webgl-warning':
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'WebGL compatibility',
+                    text: 'This browser doesn\'t seem to have the required WebGL capabilities. The application may not work correctly.',
+                    footer: '<a href="https://get.webgl.org/" target="_blank">Click here for more information</a>',
+                    showConfirmButton: false,
+                    buttonsStyling: false
+                });
+                break;
+            case 'welcome':
+                Swal.fire({
+                    title: 'Welcome to Sketchbook!',
+                    text: 'Feel free to explore the world and interact with available vehicles. There are also various scenarios ready to launch from the right panel.',
+                    footer: '<a href="https://github.com/swift502/Sketchbook" target="_blank">GitHub page</a><a href="https://discord.gg/fGuEqCe" target="_blank">Discord server</a>',
+                    confirmButtonText: 'Okay',
+                    buttonsStyling: false,
+                    onClose: () => {
+                        this.event.add({ eventKind: 'hud-visible', eventPaylod: true })
+                    }
+                });
+                break;
+            case 'hello-world':
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Hello world!',
+                    text: 'Empty Sketchbook world was succesfully initialized. Enjoy the blueness of the sky.',
+                    buttonsStyling: false
+                });
+                break;
+        }
     }
 }

@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
-import Swal from 'sweetalert2';
 import { World as Store } from 'miniplex';
 
 import { CameraOperator } from '../core/CameraOperator';
@@ -71,14 +70,7 @@ export class World
 		// WebGL not supported
 		if (!Detector.webgl)
 		{
-			Swal.fire({
-				icon: 'warning',
-				title: 'WebGL compatibility',
-				text: 'This browser doesn\'t seem to have the required WebGL capabilities. The application may not work correctly.',
-				footer: '<a href="https://get.webgl.org/" target="_blank">Click here for more information</a>',
-				showConfirmButton: false,
-				buttonsStyling: false
-			});
+			this.event.add({eventKind:'display-alert',eventPaylod:'webgl-warning'});
 		}
 
 		// Renderer
@@ -167,16 +159,7 @@ export class World
 				this.update(1, 1);
 				this.setTimeScale(1);
 	
-				Swal.fire({
-					title: 'Welcome to Sketchbook!',
-					text: 'Feel free to explore the world and interact with available vehicles. There are also various scenarios ready to launch from the right panel.',
-					footer: '<a href="https://github.com/swift502/Sketchbook" target="_blank">GitHub page</a><a href="https://discord.gg/fGuEqCe" target="_blank">Discord server</a>',
-					confirmButtonText: 'Okay',
-					buttonsStyling: false,
-					onClose: () => {
-						this.event.add({eventKind:'hud-visible',eventPaylod:true})
-					}
-				});
+				this.event.add({eventKind:'display-alert',eventPaylod:'welcome'});
 			};
 			loadingManager.loadGLTF(worldScenePath, (gltf) =>
 				{
@@ -188,12 +171,7 @@ export class World
 		{
 			this.event.add({eventKind:'hud-visible',eventPaylod:true})
 			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false });
-			Swal.fire({
-				icon: 'success',
-				title: 'Hello world!',
-				text: 'Empty Sketchbook world was succesfully initialized. Enjoy the blueness of the sky.',
-				buttonsStyling: false
-			});
+			this.event.add({eventKind:'display-alert',eventPaylod:'hello-world'});
 		}
 	}
 

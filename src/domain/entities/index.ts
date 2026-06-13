@@ -9,9 +9,11 @@ import type { UpdatePointerLock } from "../events/update-pointer-lock";
 import type { UpdateMouseSensitivity } from "../events/update-mouse-sensitivity";
 import type { UpdateDebugPhysics } from "../events/update-debug-physics";
 import type { UpdateControlHud } from "../events/update-control-hud";
+import type { DisplayAlert } from "../events/display-alert";
 
 
 export type Entity =
+    | DisplayAlert
     | UpdateControlHud
     | HudVisible
     | LoadingScreenVisible
