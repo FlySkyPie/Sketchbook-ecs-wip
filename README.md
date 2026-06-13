@@ -1,5 +1,5 @@
 <p align="center">
-	<a href="https://jblaha.art/sketchbook/latest"><img src="./src/img/thumbnail.png"></a>
+	<a href="https://jblaha.art/sketchbook/latest"><img src="./docs/img/thumbnail.png"></a>
 	<br>
 	<a href="https://jblaha.art/sketchbook/latest">Live demo</a>
 	<br>
