@@ -1,15 +1,13 @@
-import { SkyShader } from '../../lib/shaders/SkyShader';
 import * as THREE from 'three';
-import { World } from './World';
-import { EntityType } from '../enums/EntityType';
-import { IUpdatable } from '../interfaces/IUpdatable';
 import { default as CSM } from 'three-csm';
+
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
+import type { ICameraProvider } from '../../application/interfaces/camera-provider';
 
-export class Sky extends THREE.Object3D implements IUpdatable
+import { SkyShader } from '../../lib/shaders/SkyShader';
+
+export class Sky extends THREE.Object3D
 {
-	public updateOrder: number = 5;
-
 	public sunPosition: THREE.Vector3 = new THREE.Vector3();
 	public csm: CSM;
 
@@ -34,13 +32,9 @@ export class Sky extends THREE.Object3D implements IUpdatable
 	private skyMesh: THREE.Mesh;
 	private skyMaterial: THREE.ShaderMaterial;
 
-	private world: World;
-
-	constructor(world: World, sceneProvider: ISceneProvider,)
+	constructor(private cameraProvider: ICameraProvider, sceneProvider: ISceneProvider,)
 	{
 		super();
-
-		this.world = world;
 		
 		// Sky material
 		this.skyMaterial = new THREE.ShaderMaterial({
@@ -93,7 +87,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 			lightIntensity: 2.5,
 			cascades: 3,
 			shadowMapSize: 2048,
-			camera: world.cameraProvider.camera,
+			camera: this.cameraProvider.camera,
 			parent: sceneProvider.graphicsWorld,
 			mode: 'custom',
 			customSplitsCallback: splitsCallback
@@ -103,19 +97,18 @@ export class Sky extends THREE.Object3D implements IUpdatable
 		this.refreshSunPosition();
 		
 		sceneProvider.graphicsWorld.add(this);
-		world.registerUpdatable(this);
 	}
 
 	public update(timeScale: number): void
 	{
-		this.position.copy(this.world.cameraProvider.camera.position);
+		this.position.copy(this.cameraProvider.camera.position);
 		this.refreshSunPosition();
 
-		this.csm.update(this.world.cameraProvider.camera.matrix);
+		this.csm.update(this.cameraProvider.camera.matrix);
 		this.csm.lightDirection = new THREE.Vector3(-this.sunPosition.x, -this.sunPosition.y, -this.sunPosition.z).normalize();
 	}
 
-	public refreshSunPosition(): void
+	private refreshSunPosition(): void
 	{
 		const sunDistance = 10;
 
@@ -124,10 +117,10 @@ export class Sky extends THREE.Object3D implements IUpdatable
 		this.sunPosition.z = sunDistance * Math.cos(this._theta * Math.PI / 180) * Math.cos(this._phi * Math.PI / 180);
 
 		this.skyMaterial.uniforms.sunPosition.value.copy(this.sunPosition);
-		this.skyMaterial.uniforms.cameraPos.value.copy(this.world.cameraProvider.camera.position);
+		this.skyMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
 	}
 
-	public refreshHemiIntensity(): void
+	private refreshHemiIntensity(): void
 	{
 		this.hemiLight.intensity = this.minHemiIntensity + Math.pow(1 - (Math.abs(this._phi - 90) / 90), 0.25) * (this.maxHemiIntensity - this.minHemiIntensity);
 	}

@@ -6,7 +6,6 @@ import { World as Store } from 'miniplex';
 import { CameraOperator } from '../core/CameraOperator';
 
 import type { EventEntity } from '../../domain/entities';
-import type{ ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 
 import { Detector } from '../../lib/utils/Detector';
 import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
@@ -68,8 +67,6 @@ export class World
 		public cameraProvider: ICameraProvider,
 		worldScenePath?: string,)
 	{
-		const scope = this;
-
 		// WebGL not supported
 		if (!Detector.webgl)
 		{
@@ -110,7 +107,7 @@ export class World
 
 		// Initialization
 		this.cameraOperator = new CameraOperator(this, this.cameraProvider.camera, this.params.Mouse_Sensitivity);
-		this.sky = new Sky(this, sceneProvider);
+		this.sky = new Sky(cameraProvider, sceneProvider);
 		
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
@@ -147,6 +144,8 @@ export class World
 		this.updatePhysics(timeStep);
 
 		this.inputReceiver.inputReceiverUpdate(unscaledTimeStep);
+
+		this.sky.update(timeStep);
 
 		// Update registred objects
 		this.updatables.forEach((entity) => {

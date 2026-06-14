@@ -34,7 +34,8 @@ export class LegacyWorldSystem implements ISystem {
             event,
             sceneProvider,
             cameraProvider,
-            'assets/world.glb');
+            'assets/world.glb'
+        );
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
 
