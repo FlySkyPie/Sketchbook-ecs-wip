@@ -525,6 +525,5 @@ export class World
 	public setInputReceiver(receiver: IInputReceiver): void
 	{
 		this.inputReceiver = receiver;
-		this.inputReceiver.inputReceiverInit();
 	}
 }

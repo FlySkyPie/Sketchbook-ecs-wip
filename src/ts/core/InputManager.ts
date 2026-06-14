@@ -63,7 +63,9 @@ export class InputManager implements IUpdatable
 		if (this.inputReceiver === undefined && this.world !== undefined && this.world.cameraOperator !== undefined)
 		{
 			this.setInputReceiver(this.world.cameraOperator);
+
 			this.world.setInputReceiver(this.world.cameraOperator);
+			this.world.cameraOperator.inputReceiverInit();
 		}
 
 		this.inputReceiver?.inputReceiverUpdate(unscaledTimeStep);

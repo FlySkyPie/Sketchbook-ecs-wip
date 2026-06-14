@@ -285,7 +285,9 @@ export class Character extends THREE.Object3D implements IWorldEntity
 				this.resetControls();
 				this.world.cameraOperator.characterCaller = this;
 				this.world.inputManager.setInputReceiver(this.world.cameraOperator);
+				
 				this.world.setInputReceiver(this.world.cameraOperator);
+				this.world.cameraOperator.inputReceiverInit();
 			}
 			else if (code === 'KeyR' && pressed === true && event.shiftKey === true)
 			{
@@ -384,7 +386,9 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		if (this.world !== undefined)
 		{
 			this.world.inputManager.setInputReceiver(this);
+
 			this.world.setInputReceiver(this);
+			this.inputReceiverInit();
 		}
 		else
 		{

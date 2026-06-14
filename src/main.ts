@@ -11,6 +11,7 @@ import { PostSystem } from "./application/core/systems/post";
 import { LoadingScreenSystem } from "./application/systems/loading-screen";
 import { HudSystem } from "./application/systems/hud";
 import { DatMenuSystem } from "./application/systems/dat-menu";
+import { InputSystem } from "./application/systems/input";
 
 import './css/main.css';
 
@@ -32,6 +33,7 @@ container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LegacyWorldSystem).inSingletonScope();
+// container.bind<ISystem>('System').to(InputSystem).inSingletonScope();
 container.bind<ISystem>('System').to(StatsUiSystem).inSingletonScope();
 container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
 
