@@ -9,6 +9,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass';
 import { FXAAShader  } from 'three/examples/jsm/shaders/FXAAShader';
 
 import type { Entity } from '../../domain/entities';
+import type{ ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 
 import { Detector } from '../../lib/utils/Detector';
 import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
@@ -67,7 +68,10 @@ export class World
 
 	private lastScenarioID: string;
 
-	constructor( private event: Store<Entity>, worldScenePath?: any,)
+	constructor(
+		private event: Store<Entity>,
+		private canvasProvider: ICanvasProvider,
+		worldScenePath?: any,)
 	{
 		const scope = this;
 
@@ -78,15 +82,13 @@ export class World
 		}
 
 		// Renderer
-		this.renderer = new THREE.WebGLRenderer();
+		this.renderer = new THREE.WebGLRenderer({canvas:canvasProvider.canvas });
 		this.renderer.setPixelRatio(window.devicePixelRatio);
 		this.renderer.setSize(window.innerWidth, window.innerHeight);
 		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
 		this.renderer.toneMappingExposure = 1.0;
 		this.renderer.shadowMap.enabled = true;
 		this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-		this.generateHTML();
 
 		// Auto window resize
 		function onWindowResize(): void
@@ -449,13 +451,6 @@ export class World
 			eventKind:'update-control-hud',
 			eventPaylod:controls,
 		})
-	}
-
-	private generateHTML(): void
-	{
-		// Canvas
-		document.body.appendChild(this.renderer.domElement);
-		this.renderer.domElement.id = 'canvas';
 	}
 
 	public updateTimeScale(value:number){

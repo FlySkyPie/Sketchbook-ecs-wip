@@ -4,6 +4,7 @@ import { inject, injectable, named } from 'inversify';
 
 import type { ISystem } from "../../domain/interfaces/system";
 import type { Entity } from '../../domain/entities';
+import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 
 @injectable()
 export class InputSystem implements ISystem {
@@ -23,10 +24,10 @@ export class InputSystem implements ISystem {
         @inject('Store')
         @named('store')
         store: Store<Entity>,
+        @inject('CanvasProvider')
+        canvasProvider: ICanvasProvider,
     ) {
-        // `domElement` should be `world.renderer.domElement`, solve this later.
-        // this.domElement = domElement || document.body;
-        this.domElement = document.body;
+        this.domElement = canvasProvider.canvas || document.body;
 
         // Init event listeners
         // Mouse

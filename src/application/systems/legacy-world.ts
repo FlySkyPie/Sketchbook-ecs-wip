@@ -3,6 +3,7 @@ import { inject, injectable, named } from 'inversify';
 import { World as Store } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
+import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 import { World } from "../../ts/world/World";
 import { Entity } from '../../domain/entities';
 
@@ -21,8 +22,10 @@ export class LegacyWorldSystem implements ISystem {
         @inject('Store')
         @named('store')
         private store: Store<Entity>,
+        @inject('CanvasProvider')
+        canvasProvider: ICanvasProvider,
     ) {
-        this.world = new World(event, 'assets/world.glb');
+        this.world = new World(event, canvasProvider, 'assets/world.glb');
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
 

@@ -1,11 +1,15 @@
 import "reflect-metadata/lite";
 import { Container } from 'inversify';
-import { World as Store} from 'miniplex';
+import { World as Store } from 'miniplex';
 
 import type { ISystem } from './domain/interfaces/system';
+import type { ICanvasProvider } from "./domain/interfaces/canvas-provider";
+
+import { CanvasProvider } from "./application/canvas-provider";
+import { SystemManager } from './application/system-manager';
+
 import { LegacyWorldSystem } from './application/systems/legacy-world';
 import { StatsUiSystem } from "./application/systems/stats-ui";
-import { SystemManager } from './application/system-manager';
 import { PreSystem } from "./application/core/systems/pre";
 import { PostSystem } from "./application/core/systems/post";
 import { LoadingScreenSystem } from "./application/systems/loading-screen";
@@ -18,6 +22,7 @@ import './css/main.css';
 const container: Container = new Container();
 
 container.bind(SystemManager).toSelf();
+container.bind<ICanvasProvider>('CanvasProvider').to(CanvasProvider).inSingletonScope();
 
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 
