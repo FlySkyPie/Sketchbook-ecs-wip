@@ -29,6 +29,7 @@ import { Vehicle } from '../vehicles/Vehicle';
 import { Scenario } from './Scenario';
 import { Sky } from './Sky';
 import { Ocean } from './Ocean';
+import type { IInputReceiver } from '../interfaces/IInputReceiver';
 
 export class World
 {
@@ -60,6 +61,11 @@ export class World
 	public paths: Path[] = [];
 	public scenarioGUIFolder: any;
 	public updatables: IUpdatable[] = [];
+
+	/**
+	 * @deprecated Move from legacy InputManager, should replace by flag in ECS later.
+	 */
+	public inputReceiver: IInputReceiver;
 
 	private lastScenarioID: string;
 
@@ -173,6 +179,8 @@ export class World
 			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false });
 			this.event.add({eventKind:'display-alert',eventPaylod:'hello-world'});
 		}
+
+		this.inputReceiver=this.cameraOperator;
 	}
 
 	// Update
@@ -512,5 +520,11 @@ export class World
 			eventKind: 'stats-ui-visible',
 			eventPaylod: enabled,
 		});
+	}
+
+	public setInputReceiver(receiver: IInputReceiver): void
+	{
+		this.inputReceiver = receiver;
+		this.inputReceiver.inputReceiverInit();
 	}
 }

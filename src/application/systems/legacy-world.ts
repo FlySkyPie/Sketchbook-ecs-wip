@@ -88,7 +88,7 @@ export class LegacyWorldSystem implements ISystem {
          */
         if (event.eventKind === 'input-mouse-button') {
             const { event: e, code, pressed } = event.eventPaylod;
-            this.world.cameraOperator.handleMouseButton(e, code, pressed);
+            this.world.inputReceiver.handleMouseButton(e, code, pressed);
         }
         if (event.eventKind === 'input-mouse-move') {
             //this.inputReceiver.handleMouseMove(event, event.movementX, event.movementY);
