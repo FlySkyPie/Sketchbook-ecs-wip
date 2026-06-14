@@ -1,3 +1,4 @@
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import * as _ from 'lodash';
@@ -38,7 +39,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 	public modelContainer: THREE.Group;
 	public materials: THREE.Material[] = [];
 	public mixer: THREE.AnimationMixer;
-	public animations: any[];
+	public animations: THREE.AnimationClip[]=[];
 
 	// Movement
 	public acceleration: THREE.Vector3 = new THREE.Vector3();
@@ -82,7 +83,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 	
 	private physicsEnabled: boolean = true;
 
-	constructor(gltf: any)
+	constructor(gltf: GLTF)
 	{
 		super();
 
@@ -158,7 +159,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		this.setState(new Idle(this));
 	}
 
-	public setAnimations(animations: []): void
+	public setAnimations(animations: THREE.AnimationClip[]): void
 	{
 		this.animations = animations;
 	}
@@ -255,7 +256,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		}
 	}
 
-	public readCharacterData(gltf: any): void
+	public readCharacterData(gltf: GLTF): void
 	{
 		gltf.scene.traverse((child) => {
 

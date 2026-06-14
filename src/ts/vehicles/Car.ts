@@ -1,5 +1,6 @@
 import * as CANNON from 'cannon-es';
 import * as _ from 'lodash';
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 
 import { Vehicle } from './Vehicle';
 import { IControllable } from '../interfaces/IControllable';
@@ -33,7 +34,7 @@ export class Car extends Vehicle implements IControllable
 	private canTiltForwards: boolean = false;
 	private characterWantsToExit: boolean = false;
 
-	constructor(gltf: any)
+	constructor(gltf: GLTF)
 	{
 		super(gltf, {
 			radius: 0.25,
@@ -326,7 +327,7 @@ export class Car extends Vehicle implements IControllable
 		]);
 	}
 
-	public readCarData(gltf: any): void
+	public readCarData(gltf: GLTF): void
 	{
 		gltf.scene.traverse((child: THREE.Object3D) => {
 			if (child.hasOwnProperty('userData'))

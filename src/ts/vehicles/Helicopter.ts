@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import * as Utils from '../core/FunctionLibrary';
 import _ from 'lodash';
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 
 import { Vehicle } from './Vehicle';
 import { IControllable } from '../interfaces/IControllable';
@@ -16,7 +17,7 @@ export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 	public rotors: THREE.Object3D[] = [];
 	private enginePower: number = 0;
 
-	constructor(gltf: any)
+	constructor(gltf: GLTF)
 	{
 		super(gltf);
 

@@ -1,6 +1,8 @@
-import { Character } from '../characters/Character';
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
+
+import { Character } from '../characters/Character';
 import { World } from '../world/World';
 import _  from 'lodash';
 import { KeyBinding } from '../core/KeyBinding';
@@ -34,7 +36,7 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 
 	private firstPerson: boolean = false;
 
-	constructor(gltf: any, handlingSetup?: any)
+	constructor(gltf: GLTF, handlingSetup?: any)
 	{
 		super();
 

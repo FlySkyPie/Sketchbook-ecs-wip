@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
+
 import { ISpawnPoint } from '../interfaces/ISpawnPoint';
 import { World } from '../world/World';
 import { Helicopter } from '../vehicles/Helicopter';
@@ -26,7 +28,7 @@ export class VehicleSpawnPoint implements ISpawnPoint
 
 	public spawn(loadingManager: LoadingManager, world: World): void
 	{
-		loadingManager.loadGLTF('assets/' + this.type + '.glb', (model: any) =>
+		loadingManager.loadGLTF('assets/' + this.type + '.glb', (model: GLTF) =>
 		{
 			let vehicle: Vehicle = this.getNewVehicleByType(model, this.type);
 			vehicle.spawnPoint = this.object;
@@ -86,7 +88,7 @@ export class VehicleSpawnPoint implements ISpawnPoint
 		});
 	}
 
-	private getNewVehicleByType(model: any, type: string): Vehicle
+	private getNewVehicleByType(model: GLTF, type: string): Vehicle
 	{
 		switch (type)
 		{

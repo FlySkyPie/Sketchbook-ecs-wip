@@ -1,3 +1,4 @@
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { World as Store } from 'miniplex';
@@ -71,7 +72,7 @@ export class World
 	constructor(
 		private event: Store<Entity>,
 		private canvasProvider: ICanvasProvider,
-		worldScenePath?: any,)
+		worldScenePath?: string,)
 	{
 		const scope = this;
 
@@ -313,7 +314,7 @@ export class World
 		_.pull(this.updatables, registree);
 	}
 
-	public loadScene(loadingManager: LoadingManager, gltf: any): void
+	public loadScene(loadingManager: LoadingManager, gltf: GLTF): void
 	{
 		gltf.scene.traverse((child) => {
 			if (child.hasOwnProperty('userData'))

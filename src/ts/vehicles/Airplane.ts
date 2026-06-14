@@ -1,3 +1,4 @@
+import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import _ from 'lodash';
@@ -28,7 +29,7 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 	private enginePower: number = 0;
 	private lastDrag: number = 0;
 
-	constructor(gltf: any)
+	constructor(gltf: GLTF)
 	{
 		super(gltf, {
 			radius: 0.12,
