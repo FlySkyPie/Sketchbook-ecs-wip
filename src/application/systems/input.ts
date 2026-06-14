@@ -1,3 +1,4 @@
+import type { Query, With } from 'miniplex';
 import { World as Store } from 'miniplex';
 import { inject, injectable, named } from 'inversify';
 
@@ -7,8 +8,14 @@ import type { Entity } from '../../domain/entities';
 @injectable()
 export class InputSystem implements ISystem {
     private domElement: HTMLElement;
-    private pointerLock: any;
+
+    /**
+     * @deprecated Legacy from orginal implementation, should replace by `ControlParamsComponent` later.
+     */
+    private pointerLock: boolean = true;
+
     private isLocked: boolean = false;
+    private eventQuery: Query<With<Entity, "eventKind" | "eventPaylod">>;
     constructor(
         @inject('Store')
         @named('event')
@@ -31,11 +38,20 @@ export class InputSystem implements ISystem {
         // Keys
         document.addEventListener('keydown', this.handleKeyDown, false);
         document.addEventListener('keyup', this.handleKeyUp, false);
+
+        this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
     public init(): Promise<void> | void {/** Not Behavior */ }
     public preload(): Promise<void> | void {/** Not Behavior */ }
     public create(): Promise<void> | void {/** Not Behavior */ }
-    public update(time: number, delta: number): void { }
+    public update(time: number, delta: number): void {
+        for (const event of this.eventQuery) {
+            if (event.eventKind === 'update-pointer-lock') {
+                this.pointerLock = event.eventPaylod
+            }
+        }
+
+    }
     public dispose(): Promise<void> | void {/** Not Behavior */ }
 
     private handlePointerlockChange = (): void => {

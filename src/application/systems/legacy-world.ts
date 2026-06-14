@@ -20,17 +20,32 @@ export class LegacyWorldSystem implements ISystem {
         event: Store<Entity>,
         @inject('Store')
         @named('store')
-        store: Store<Entity>,
+        private store: Store<Entity>,
     ) {
         this.world = new World(event, 'assets/world.glb');
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
 
-    init(): Promise<void> | void {/** Not Behavior */ }
-    preload(): Promise<void> | void {/** Not Behavior */ }
-    create(): Promise<void> | void {/** Not Behavior */ }
+    public init(): Promise<void> | void {
+        this.store.add({
+            controlParams: {
+                Pointer_Lock: true,
+                Mouse_Sensitivity: 0.3,
+                Time_Scale: 1,
+                Shadows: true,
+                FXAA: true,
+                Debug_Physics: false,
+                Debug_FPS: false,
+                Sun_Elevation: 50,
+                Sun_Rotation: 145
+            }
+        });
+    }
 
-    update(time: number, delta: number): void {
+    public preload(): Promise<void> | void {/** Not Behavior */ }
+    public create(): Promise<void> | void {/** Not Behavior */ }
+
+    public update(time: number, delta: number): void {
         this.world.render(this.world);
 
         for (const event of this.eventQuery) {
@@ -55,9 +70,34 @@ export class LegacyWorldSystem implements ISystem {
             if (event.eventKind === 'update-debug-physics') {
                 this.world.updateDebugPhysics(event.eventPaylod);
             }
+            this.handleInputEvent(event);
         }
     }
 
-    dispose(): Promise<void> | void {/** Not Behavior */ }
+    public dispose(): Promise<void> | void {/** Not Behavior */ }
 
+    private handleInputEvent(event: With<Entity, "eventKind" | "eventPaylod">) {
+        /**
+         * @todo implement the handle of following events:
+         * input-keyboard
+         * input-mouse-button
+         * input-mouse-move
+         * input-mouse-wheel
+         * input-receiver-init
+         * input-receiver-update
+         */
+        if (event.eventKind === 'input-mouse-button') {
+            const { event: e, code, pressed } = event.eventPaylod;
+            this.world.cameraOperator.handleMouseButton(e, code, pressed);
+        }
+        if (event.eventKind === 'input-mouse-move') {
+            //this.inputReceiver.handleMouseMove(event, event.movementX, event.movementY);
+        }
+        if (event.eventKind === 'input-keyboard') {
+            //this.inputReceiver.handleKeyboardEvent(event, event.code, true);
+        }
+        if (event.eventKind === 'input-mouse-wheel') {
+            // this.inputReceiver.handleMouseWheel(event, event.deltaY);
+        }
+    }
 }

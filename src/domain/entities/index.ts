@@ -17,8 +17,17 @@ import type { InputMouseWheel } from "../events/input-mouse-wheel";
 import type { InputReceiverInit } from "../events/input-receiver-init";
 import type { InputReceiverUpdate } from "../events/input-receiver-update";
 
+import type { ControlParamsComponent } from "../components/control-parms";
+
+interface BaseEntity {
+    controlParams: ControlParamsComponent;
+
+    eventKind?: undefined;
+    eventPaylod?: undefined;
+}
 
 export type Entity =
+    | BaseEntity
     | DisplayAlert
     | InputKeyboard
     | InputMouseButton

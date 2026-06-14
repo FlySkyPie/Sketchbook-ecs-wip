@@ -1,5 +1,8 @@
 import { KeyBinding } from '../core/KeyBinding';
 
+/**
+ * @deprecated This interface should be replace by `input-*` events
+ */
 export interface IInputReceiver
 {
 	actions: { [action: string]: KeyBinding };

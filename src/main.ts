@@ -37,4 +37,5 @@ container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
 
 const manager: SystemManager = container.get(SystemManager);
 
+await manager.init();
 manager.start();

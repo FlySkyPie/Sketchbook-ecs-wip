@@ -14,6 +14,20 @@ export class SystemManager {
         private systems: ISystem[],
     ) { }
 
+    public async init() {
+        for (let index = 0; index < this.systems.length; index++) {
+            const system = this.systems[index];
+            try {
+                const result = system.init();
+                if (result instanceof Promise) {
+                    await result;
+                }
+            } catch (error) {
+                console.error(`Error in system ${system.constructor?.name ?? index}:`, error);
+            }
+        }
+    }
+
     public start() {
         if (this.isRunning) {
             console.error("The application is running");
