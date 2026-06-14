@@ -4,6 +4,7 @@ import { World } from './World';
 import { EntityType } from '../enums/EntityType';
 import { IUpdatable } from '../interfaces/IUpdatable';
 import { default as CSM } from 'three-csm';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Sky extends THREE.Object3D implements IUpdatable
 {
@@ -35,7 +36,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 
 	private world: World;
 
-	constructor(world: World)
+	constructor(world: World, sceneProvider: ISceneProvider,)
 	{
 		super();
 
@@ -62,7 +63,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 		this.hemiLight.color.setHSL( 0.59, 0.4, 0.6 );
 		this.hemiLight.groundColor.setHSL( 0.095, 0.2, 0.75 );
 		this.hemiLight.position.set( 0, 50, 0 );
-		this.world.graphicsWorld.add( this.hemiLight );
+		sceneProvider.graphicsWorld.add( this.hemiLight );
 
 		// CSM
 		// New version
@@ -94,7 +95,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 			cascades: 3,
 			shadowMapSize: 2048,
 			camera: world.camera,
-			parent: world.graphicsWorld,
+			parent: sceneProvider.graphicsWorld,
 			mode: 'custom',
 			customSplitsCallback: splitsCallback
 		});
@@ -102,7 +103,7 @@ export class Sky extends THREE.Object3D implements IUpdatable
 
 		this.refreshSunPosition();
 		
-		world.graphicsWorld.add(this);
+		sceneProvider.graphicsWorld.add(this);
 		world.registerUpdatable(this);
 	}
 

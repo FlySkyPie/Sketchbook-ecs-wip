@@ -5,6 +5,7 @@ import { World as Store } from 'miniplex';
 import type { ISystem } from './domain/interfaces/system';
 import type { ICanvasProvider } from "./domain/interfaces/canvas-provider";
 
+import type { ISceneProvider } from "./application/interfaces/scene-provider";
 import { CanvasProvider } from "./application/canvas-provider";
 import { SystemManager } from './application/system-manager';
 
@@ -17,12 +18,17 @@ import { HudSystem } from "./application/systems/hud";
 import { DatMenuSystem } from "./application/systems/dat-menu";
 import { InputSystem } from "./application/systems/input";
 
+import { SceneAdaptor } from "./application/oop-adaptor/scene";
+
 import './css/main.css';
 
 const container: Container = new Container();
 
 container.bind(SystemManager).toSelf();
 container.bind<ICanvasProvider>('CanvasProvider').to(CanvasProvider).inSingletonScope();
+container.bind<SceneAdaptor>('SceneAdaptor').to(SceneAdaptor).inSingletonScope();
+
+container.bind<ISceneProvider>('SceneProvider').toService('SceneAdaptor');
 
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 
@@ -34,6 +40,7 @@ container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("event");
 
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
+container.bind<ISystem>('System').toService('SceneAdaptor');
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();

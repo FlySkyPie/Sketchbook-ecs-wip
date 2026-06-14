@@ -31,13 +31,13 @@ import { Scenario } from './Scenario';
 import { Sky } from './Sky';
 import { Ocean } from './Ocean';
 import type { IInputReceiver } from '../interfaces/IInputReceiver';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class World
 {
 	public renderer: THREE.WebGLRenderer;
 	public camera: THREE.PerspectiveCamera;
 	public composer: any;
-	public graphicsWorld: THREE.Scene;
 	public sky: Sky;
 	public physicsWorld: CANNON.World;
 	public parallelPairs: any[];
@@ -72,6 +72,7 @@ export class World
 	constructor(
 		private event: Store<Entity>,
 		private canvasProvider: ICanvasProvider,
+		public sceneProvider: ISceneProvider,
 		worldScenePath?: string,)
 	{
 		const scope = this;
@@ -103,11 +104,10 @@ export class World
 		window.addEventListener('resize', onWindowResize, false);
 
 		// Three.js scene
-		this.graphicsWorld = new THREE.Scene();
 		this.camera = new THREE.PerspectiveCamera(80, window.innerWidth / window.innerHeight, 0.1, 1010);
 
 		// Passes
-		let renderPass = new RenderPass( this.graphicsWorld, this.camera );
+		let renderPass = new RenderPass( this.sceneProvider.graphicsWorld, this.camera );
 		let fxaaPass = new ShaderPass( FXAAShader );
 
 		// FXAA
@@ -154,7 +154,7 @@ export class World
 
 		// Initialization
 		this.cameraOperator = new CameraOperator(this, this.camera, this.params.Mouse_Sensitivity);
-		this.sky = new Sky(this);
+		this.sky = new Sky(this, sceneProvider);
 		
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
@@ -279,7 +279,7 @@ export class World
 
 		// Actual rendering with a FXAA ON/OFF switch
 		if (this.params.FXAA) this.composer.render();
-		else this.renderer.render(this.graphicsWorld, this.camera);
+		else this.renderer.render(this.sceneProvider.graphicsWorld, this.camera);
 
 		// Measuring render time
 		this.renderDelta = this.clock.getDelta();
@@ -367,13 +367,13 @@ export class World
 
 					if (child.userData.data === 'scenario')
 					{
-						this.scenarios.push(new Scenario(child, this));
+						this.scenarios.push(new Scenario(child, this,this.sceneProvider));
 					}
 				}
 			}
 		});
 
-		this.graphicsWorld.add(gltf.scene);
+		this.sceneProvider.graphicsWorld.add(gltf.scene);
 
 		// Launch default scenario
 		let defaultScenarioID: string;
@@ -494,7 +494,7 @@ export class World
 		this.params.Debug_Physics = enabled;
 		if (enabled)
 		{
-			this.cannonDebugRenderer = new CannonDebugRenderer( this.graphicsWorld, this.physicsWorld );
+			this.cannonDebugRenderer = new CannonDebugRenderer( this.sceneProvider.graphicsWorld, this.physicsWorld );
 		}
 		else
 		{

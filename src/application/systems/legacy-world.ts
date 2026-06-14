@@ -4,6 +4,8 @@ import { World as Store } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
 import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
+import type { ISceneProvider } from '../interfaces/scene-provider';
+
 import { World } from "../../ts/world/World";
 import { Entity } from '../../domain/entities';
 
@@ -24,8 +26,10 @@ export class LegacyWorldSystem implements ISystem {
         private store: Store<Entity>,
         @inject('CanvasProvider')
         canvasProvider: ICanvasProvider,
+        @inject('SceneProvider')
+        sceneProvider: ISceneProvider,
     ) {
-        this.world = new World(event, canvasProvider, 'assets/world.glb');
+        this.world = new World(event, canvasProvider, sceneProvider, 'assets/world.glb');
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
 

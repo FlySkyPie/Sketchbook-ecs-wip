@@ -10,6 +10,7 @@ import * as Utils from '../core/FunctionLibrary';
 import { SpringSimulator } from '../physics/spring_simulation/SpringSimulator';
 import { World } from '../world/World';
 import { EntityType } from '../enums/EntityType';
+import { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Car extends Vehicle implements IControllable
 {
@@ -34,9 +35,9 @@ export class Car extends Vehicle implements IControllable
 	private canTiltForwards: boolean = false;
 	private characterWantsToExit: boolean = false;
 
-	constructor(gltf: GLTF)
+	constructor(gltf: GLTF, sceneProvider: ISceneProvider)
 	{
-		super(gltf, {
+		super(gltf, sceneProvider,{
 			radius: 0.25,
 			suspensionStiffness: 20,
 			suspensionRestLength: 0.35,

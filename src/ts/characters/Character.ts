@@ -28,6 +28,7 @@ import { GroundImpactData } from './GroundImpactData';
 import { ClosestObjectFinder } from '../core/ClosestObjectFinder';
 import { Object3D } from 'three';
 import { EntityType } from '../enums/EntityType';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Character extends THREE.Object3D implements IWorldEntity
 {
@@ -83,7 +84,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 	
 	private physicsEnabled: boolean = true;
 
-	constructor(gltf: GLTF)
+	constructor(gltf: GLTF, private sceneProvider: ISceneProvider,)
 	{
 		super();
 
@@ -949,8 +950,8 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			world.physicsWorld.addBody(this.characterCapsule.body);
 
 			// Add to graphicsWorld
-			world.graphicsWorld.add(this);
-			world.graphicsWorld.add(this.raycastBox);
+			this.sceneProvider.graphicsWorld.add(this);
+			this.sceneProvider.graphicsWorld.add(this.raycastBox);
 
 			// Shadow cascades
 			this.materials.forEach((mat) =>
@@ -985,8 +986,8 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			world.physicsWorld.remove(this.characterCapsule.body);
 
 			// Remove visuals
-			world.graphicsWorld.remove(this);
-			world.graphicsWorld.remove(this.raycastBox);
+			this.sceneProvider.graphicsWorld.remove(this);
+			this.sceneProvider.graphicsWorld.remove(this.raycastBox);
 			
 		}
 	}

@@ -11,6 +11,7 @@ import { SpringSimulator } from '../physics/spring_simulation/SpringSimulator';
 import * as Utils from '../core/FunctionLibrary';
 import { EntityType } from '../enums/EntityType';
 import { World } from '../world/World';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Airplane extends Vehicle implements IControllable, IWorldEntity
 {
@@ -29,9 +30,9 @@ export class Airplane extends Vehicle implements IControllable, IWorldEntity
 	private enginePower: number = 0;
 	private lastDrag: number = 0;
 
-	constructor(gltf: GLTF)
+	constructor(gltf: GLTF, sceneProvider: ISceneProvider)
 	{
-		super(gltf, {
+		super(gltf, sceneProvider, {
 			radius: 0.12,
 			suspensionStiffness: 150,
 			suspensionRestLength: 0.25,

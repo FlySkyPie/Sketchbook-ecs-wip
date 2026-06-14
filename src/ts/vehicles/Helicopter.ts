@@ -10,6 +10,7 @@ import { IWorldEntity } from '../interfaces/IWorldEntity';
 import { KeyBinding } from '../core/KeyBinding';
 import { World } from '../world/World';
 import { EntityType } from '../enums/EntityType';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 {
@@ -17,9 +18,9 @@ export class Helicopter extends Vehicle implements IControllable, IWorldEntity
 	public rotors: THREE.Object3D[] = [];
 	private enginePower: number = 0;
 
-	constructor(gltf: GLTF)
+	constructor(gltf: GLTF, sceneProvider: ISceneProvider)
 	{
-		super(gltf);
+		super(gltf, sceneProvider);
 
 		this.readHelicopterData(gltf);
 

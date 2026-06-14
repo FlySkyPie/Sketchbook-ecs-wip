@@ -3,6 +3,7 @@ import { VehicleSpawnPoint } from './VehicleSpawnPoint';
 import { CharacterSpawnPoint } from './CharacterSpawnPoint';
 import { World } from '../world/World';
 import { LoadingManager } from '../core/LoadingManager';
+import { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Scenario
 {
@@ -19,7 +20,7 @@ export class Scenario
 	private invisible: boolean = false;
 	private initialCameraAngle: number;
 
-	constructor(root: THREE.Object3D, world: World)
+	constructor(root: THREE.Object3D, world: World, sceneProvider: ISceneProvider,)
 	{
 		this.rootNode = root;
 		this.world = world;
@@ -65,7 +66,7 @@ export class Scenario
 				{
 					if (child.userData.type === 'car' || child.userData.type === 'airplane' || child.userData.type === 'heli')
 					{
-						let sp = new VehicleSpawnPoint(child);
+						let sp = new VehicleSpawnPoint(child,sceneProvider);
 
 						if (child.userData.hasOwnProperty('type')) 
 						{
@@ -86,7 +87,7 @@ export class Scenario
 					}
 					else if (child.userData.type === 'player')
 					{
-						let sp = new CharacterSpawnPoint(child);
+						let sp = new CharacterSpawnPoint(child, sceneProvider);
 						this.spawnPoints.push(sp);
 					}
 				}

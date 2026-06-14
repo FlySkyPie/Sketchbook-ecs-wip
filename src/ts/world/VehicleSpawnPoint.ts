@@ -12,6 +12,7 @@ import { Character } from '../characters/Character';
 import { FollowPath } from '../characters/character_ai/FollowPath';
 import { LoadingManager } from '../core/LoadingManager';
 import { IWorldEntity } from '../interfaces/IWorldEntity';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class VehicleSpawnPoint implements ISpawnPoint
 {
@@ -21,7 +22,7 @@ export class VehicleSpawnPoint implements ISpawnPoint
 
 	private object: THREE.Object3D;
 
-	constructor(object: THREE.Object3D)
+	constructor(object: THREE.Object3D, private sceneProvider: ISceneProvider,)
 	{
 		this.object = object;
 	}
@@ -46,7 +47,7 @@ export class VehicleSpawnPoint implements ISpawnPoint
 			{
 				loadingManager.loadGLTF('assets/boxman.glb', (charModel) =>
 				{
-					let character = new Character(charModel);
+					let character = new Character(charModel,this.sceneProvider);
 					world.add(character);
 					character.teleportToVehicle(vehicle, vehicle.seats[0]);
 
@@ -92,9 +93,9 @@ export class VehicleSpawnPoint implements ISpawnPoint
 	{
 		switch (type)
 		{
-			case 'car': return new Car(model);
-			case 'heli': return new Helicopter(model);
-			case 'airplane': return new Airplane(model);
+			case 'car': return new Car(model, this.sceneProvider);
+			case 'heli': return new Helicopter(model, this.sceneProvider);
+			case 'airplane': return new Airplane(model, this.sceneProvider);
 		}
 	}
 }

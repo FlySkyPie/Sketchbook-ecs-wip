@@ -14,6 +14,7 @@ import { CollisionGroups } from '../enums/CollisionGroups';
 import { SwitchingSeats } from '../characters/character_states/vehicles/SwitchingSeats';
 import { EntityType } from '../enums/EntityType';
 import { IWorldEntity } from '../interfaces/IWorldEntity';
+import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 {
@@ -36,7 +37,7 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 
 	private firstPerson: boolean = false;
 
-	constructor(gltf: GLTF, handlingSetup?: any)
+	constructor(gltf: GLTF, private sceneProvider: ISceneProvider, handlingSetup?: any)
 	{
 		super();
 
@@ -333,13 +334,13 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 		{
 			this.world = world;
 			world.vehicles.push(this);
-			world.graphicsWorld.add(this);
+			this.sceneProvider.graphicsWorld.add(this);
 			// world.physicsWorld.addBody(this.collision);
 			this.rayCastVehicle.addToWorld(world.physicsWorld);
 
 			this.wheels.forEach((wheel) =>
 			{
-				world.graphicsWorld.attach(wheel.wheelObject);
+				this.sceneProvider.graphicsWorld.attach(wheel.wheelObject);
 			});
 
 			this.materials.forEach((mat) =>
@@ -359,13 +360,13 @@ export abstract class Vehicle extends THREE.Object3D implements IWorldEntity
 		{
 			this.world = undefined;
 			_.pull(world.vehicles, this);
-			world.graphicsWorld.remove(this);
+			this.sceneProvider.graphicsWorld.remove(this);
 			// world.physicsWorld.remove(this.collision);
 			this.rayCastVehicle.removeFromWorld(world.physicsWorld);
 
 			this.wheels.forEach((wheel) =>
 			{
-				world.graphicsWorld.remove(wheel.wheelObject);
+				this.sceneProvider.graphicsWorld.remove(wheel.wheelObject);
 			});
 		}
 	}
