@@ -1,6 +1,6 @@
 import type { Query, With } from 'miniplex';
 import { inject, injectable, named } from "inversify";
-import { World } from "miniplex";
+import { World as Store} from "miniplex";
 
 import type { ISystem } from "../../../domain/interfaces/system";
 import type { Entity } from "../../../domain/entities";
@@ -11,7 +11,10 @@ export class PostSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('store')
-        private store: World<Entity>,
+        private store: Store<Entity>,
+        @inject('Store')
+        @named('event')
+        private event: Store<Entity>,
     ) {
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
@@ -25,13 +28,15 @@ export class PostSystem implements ISystem {
         /** Not Behavior */
     }
     update(time: number, delta: number): void {
-        // Debug
-        // for (const entity of this.store) {
-        //     console.log("OHO", entity);
-        // }
-
+        // Clean events in this tick
         for (const event of this.eventQuery) {
             this.store.remove(event);
+        }
+
+        // Move event from queue to store, avaliable in next tick
+        for (const event of this.event) {
+            this.store.add(event);
+            this.event.remove(event);
         }
     }
     dispose(): Promise<void> | void {

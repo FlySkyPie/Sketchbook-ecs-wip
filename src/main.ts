@@ -1,6 +1,6 @@
 import "reflect-metadata/lite";
 import { Container } from 'inversify';
-import { World } from 'miniplex';
+import { World as Store} from 'miniplex';
 
 import type { ISystem } from './domain/interfaces/system';
 import { LegacyWorldSystem } from './application/systems/legacy-world';
@@ -18,8 +18,14 @@ const container: Container = new Container();
 
 container.bind(SystemManager).toSelf();
 
-container.bind<World>("Store").to(World).inSingletonScope().whenNamed("store");
-container.bind<World>("Store").to(World).inSingletonScope().whenNamed("event");
+container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
+
+/**
+ * Constraint: Only add events in systems, do not read it.
+ * It's write only queue for events, the core system would move them into store EC 
+ * and available in next tick.
+ */
+container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("event");
 
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();

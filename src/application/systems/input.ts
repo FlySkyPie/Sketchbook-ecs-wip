@@ -12,7 +12,7 @@ export class InputSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('event')
-        event: Store<Entity>,
+        private event: Store<Entity>,
         @inject('Store')
         @named('store')
         store: Store<Entity>,
@@ -64,9 +64,13 @@ export class InputSystem implements ISystem {
             this.domElement.addEventListener('mouseup', this.handleMouseUp, false);
         }
 
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleMouseButton(event, 'mouse' + event.button, true);
-        }
+        this.event.add({ eventKind: 'input-mouse-button', eventPaylod: { event, code: 'mouse' + event.button, pressed: true } })
+        /**
+         * @todo Replace all `this.inputReceiver*` with event pattern like above did.
+         */
+        // if (this.inputReceiver !== undefined) {
+        //     this.inputReceiver.handleMouseButton(event, 'mouse' + event.button, true);
+        // }
     }
 
     private handleMouseMove = (event: MouseEvent): void => {

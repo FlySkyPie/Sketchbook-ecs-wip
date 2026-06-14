@@ -18,12 +18,6 @@ export class PreSystem implements ISystem {
     init(): Promise<void> | void {/** Not Behavior */ }
     preload(): Promise<void> | void {/** Not Behavior */ }
     create(): Promise<void> | void {/** Not Behavior */ }
-
-    update(time: number, delta: number): void {
-        for (const event of this.event) {
-            this.store.add(event);
-            this.event.remove(event);
-        }
-    }
+    update(time: number, delta: number): void {/** Not Behavior */ }
     dispose(): Promise<void> | void {/** Not Behavior */ }
 }
