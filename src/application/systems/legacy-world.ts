@@ -91,13 +91,16 @@ export class LegacyWorldSystem implements ISystem {
             this.world.inputReceiver.handleMouseButton(e, code, pressed);
         }
         if (event.eventKind === 'input-mouse-move') {
-            //this.inputReceiver.handleMouseMove(event, event.movementX, event.movementY);
+            const { event: e, deltaX, deltaY } = event.eventPaylod;
+            this.world.inputReceiver.handleMouseMove(e, deltaX, deltaY);
         }
         if (event.eventKind === 'input-keyboard') {
-            //this.inputReceiver.handleKeyboardEvent(event, event.code, true);
+            const { event: e, code, pressed } = event.eventPaylod;
+            this.world.inputReceiver.handleKeyboardEvent(e, code, pressed);
         }
         if (event.eventKind === 'input-mouse-wheel') {
-            // this.inputReceiver.handleMouseWheel(event, event.deltaY);
+            const { event: e, value } = event.eventPaylod;
+            this.world.inputReceiver.handleMouseWheel(e, value);
         }
     }
 }
