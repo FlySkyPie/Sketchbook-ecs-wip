@@ -10,10 +10,22 @@ import type { UpdateMouseSensitivity } from "../events/update-mouse-sensitivity"
 import type { UpdateDebugPhysics } from "../events/update-debug-physics";
 import type { UpdateControlHud } from "../events/update-control-hud";
 import type { DisplayAlert } from "../events/display-alert";
+import type { InputKeyboard } from "../events/input-keyboard";
+import type { InputMouseButton } from "../events/input-mouse-button";
+import type { InputMouseMove } from "../events/input-mouse-move";
+import type { InputMouseWheel } from "../events/input-mouse-wheel";
+import type { InputReceiverInit } from "../events/input-receiver-init";
+import type { InputReceiverUpdate } from "../events/input-receiver-update";
 
 
 export type Entity =
     | DisplayAlert
+    | InputKeyboard
+    | InputMouseButton
+    | InputMouseMove
+    | InputMouseWheel
+    | InputReceiverInit
+    | InputReceiverUpdate
     | UpdateControlHud
     | HudVisible
     | LoadingScreenVisible
