@@ -20,14 +20,13 @@ import type { InputReceiverUpdate } from "../events/input-receiver-update";
 import type { ControlParamsComponent } from "../components/control-parms";
 
 interface BaseEntity {
-    controlParams: ControlParamsComponent;
+    controlParams?: ControlParamsComponent;
 
     eventKind?: undefined;
     eventPaylod?: undefined;
 }
 
-export type Entity =
-    | BaseEntity
+export type EventEntity =
     | DisplayAlert
     | InputKeyboard
     | InputMouseButton
@@ -46,3 +45,7 @@ export type Entity =
     | UpdatePointerLock
     | UpdateMouseSensitivity
     | UpdateDebugPhysics;
+
+export type Entity =
+    Partial<BaseEntity> &
+    Partial<EventEntity>;

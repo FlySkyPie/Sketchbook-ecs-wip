@@ -3,7 +3,7 @@ import { World as Store } from 'miniplex';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import Swal from 'sweetalert2';
 
-import type { Entity } from '../../domain/entities';
+import type { EventEntity } from '../../domain/entities';
 
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
 import { Scenario } from '../world/Scenario';
@@ -17,7 +17,7 @@ export class LoadingManager {
 	private gltfLoader: GLTFLoader;
 	private loadingTracker: LoadingTrackerEntry[] = [];
 
-	constructor(world: World, private event: Store<Entity>,) {
+	constructor(world: World, private event: Store<EventEntity>,) {
 		this.world = world;
 		this.gltfLoader = new GLTFLoader();
 

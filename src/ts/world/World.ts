@@ -4,12 +4,8 @@ import * as CANNON from 'cannon-es';
 import { World as Store } from 'miniplex';
 
 import { CameraOperator } from '../core/CameraOperator';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass';
-import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass';
-import { FXAAShader  } from 'three/examples/jsm/shaders/FXAAShader';
 
-import type { Entity } from '../../domain/entities';
+import type { EventEntity } from '../../domain/entities';
 import type{ ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 
 import { Detector } from '../../lib/utils/Detector';
@@ -32,12 +28,10 @@ import { Sky } from './Sky';
 import { Ocean } from './Ocean';
 import type { IInputReceiver } from '../interfaces/IInputReceiver';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
+import type { ICameraProvider } from '../../application/interfaces/camera-provider';
 
 export class World
 {
-	public renderer: THREE.WebGLRenderer;
-	public camera: THREE.PerspectiveCamera;
-	public composer: any;
 	public sky: Sky;
 	public physicsWorld: CANNON.World;
 	public parallelPairs: any[];
@@ -59,7 +53,6 @@ export class World
 	public characters: Character[] = [];
 	public vehicles: Vehicle[] = [];
 	public paths: Path[] = [];
-	public scenarioGUIFolder: any;
 	public updatables: IUpdatable[] = [];
 
 	/**
@@ -70,9 +63,9 @@ export class World
 	private lastScenarioID: string;
 
 	constructor(
-		private event: Store<Entity>,
-		private canvasProvider: ICanvasProvider,
+		private event: Store<EventEntity>,
 		public sceneProvider: ISceneProvider,
+		public cameraProvider: ICameraProvider,
 		worldScenePath?: string,)
 	{
 		const scope = this;
@@ -82,43 +75,6 @@ export class World
 		{
 			this.event.add({eventKind:'display-alert',eventPaylod:'webgl-warning'});
 		}
-
-		// Renderer
-		this.renderer = new THREE.WebGLRenderer({canvas:canvasProvider.canvas });
-		this.renderer.setPixelRatio(window.devicePixelRatio);
-		this.renderer.setSize(window.innerWidth, window.innerHeight);
-		this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-		this.renderer.toneMappingExposure = 1.0;
-		this.renderer.shadowMap.enabled = true;
-		this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-		// Auto window resize
-		function onWindowResize(): void
-		{
-			scope.camera.aspect = window.innerWidth / window.innerHeight;
-			scope.camera.updateProjectionMatrix();
-			scope.renderer.setSize(window.innerWidth, window.innerHeight);
-			fxaaPass.uniforms['resolution'].value.set(1 / (window.innerWidth * pixelRatio), 1 / (window.innerHeight * pixelRatio));
-			scope.composer.setSize(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio);
-		}
-		window.addEventListener('resize', onWindowResize, false);
-
-		// Three.js scene
-		this.camera = new THREE.PerspectiveCamera(80, window.innerWidth / window.innerHeight, 0.1, 1010);
-
-		// Passes
-		let renderPass = new RenderPass( this.sceneProvider.graphicsWorld, this.camera );
-		let fxaaPass = new ShaderPass( FXAAShader );
-
-		// FXAA
-		let pixelRatio = this.renderer.getPixelRatio();
-		fxaaPass.material['uniforms'].resolution.value.x = 1 / ( window.innerWidth * pixelRatio );
-		fxaaPass.material['uniforms'].resolution.value.y = 1 / ( window.innerHeight * pixelRatio );
-
-		// Composer
-		this.composer = new EffectComposer( this.renderer );
-		this.composer.addPass( renderPass );
-		this.composer.addPass( fxaaPass );
 
 		// Physics
 		this.physicsWorld = new CANNON.World();
@@ -153,7 +109,7 @@ export class World
 		};
 
 		// Initialization
-		this.cameraOperator = new CameraOperator(this, this.camera, this.params.Mouse_Sensitivity);
+		this.cameraOperator = new CameraOperator(this, this.cameraProvider.camera, this.params.Mouse_Sensitivity);
 		this.sky = new Sky(this, sceneProvider);
 		
 		// Load scene if path is supplied
@@ -276,10 +232,6 @@ export class World
 		let interval = 1 / 60;
 		this.sinceLastFrame += this.requestDelta + this.renderDelta + this.logicDelta;
 		this.sinceLastFrame %= interval;
-
-		// Actual rendering with a FXAA ON/OFF switch
-		if (this.params.FXAA) this.composer.render();
-		else this.renderer.render(this.sceneProvider.graphicsWorld, this.camera);
 
 		// Measuring render time
 		this.renderDelta = this.clock.getDelta();

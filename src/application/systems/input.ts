@@ -3,7 +3,7 @@ import { World as Store } from 'miniplex';
 import { inject, injectable, named } from 'inversify';
 
 import type { ISystem } from "../../domain/interfaces/system";
-import type { Entity } from '../../domain/entities';
+import type { Entity, EventEntity } from '../../domain/entities';
 import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 
 @injectable()
@@ -20,7 +20,7 @@ export class InputSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('event')
-        private event: Store<Entity>,
+        private event: Store<EventEntity>,
         @inject('Store')
         @named('store')
         store: Store<Entity>,

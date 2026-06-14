@@ -5,9 +5,10 @@ import { World as Store } from 'miniplex';
 import type { ISystem } from "../../domain/interfaces/system";
 import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
 import type { ISceneProvider } from '../interfaces/scene-provider';
+import type { ICameraProvider } from '../interfaces/camera-provider';
 
 import { World } from "../../ts/world/World";
-import { Entity } from '../../domain/entities';
+import { Entity, EventEntity } from '../../domain/entities';
 
 
 /**
@@ -20,16 +21,20 @@ export class LegacyWorldSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('event')
-        event: Store<Entity>,
+        event: Store<EventEntity>,
         @inject('Store')
         @named('store')
         private store: Store<Entity>,
-        @inject('CanvasProvider')
-        canvasProvider: ICanvasProvider,
         @inject('SceneProvider')
         sceneProvider: ISceneProvider,
+        @inject('CameraProvider')
+        cameraProvider: ICameraProvider,
     ) {
-        this.world = new World(event, canvasProvider, sceneProvider, 'assets/world.glb');
+        this.world = new World(
+            event,
+            sceneProvider,
+            cameraProvider,
+            'assets/world.glb');
         this.eventQuery = store.with('eventKind', 'eventPaylod');
     }
 

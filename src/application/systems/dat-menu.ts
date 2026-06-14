@@ -4,7 +4,7 @@ import { inject, injectable, named } from 'inversify';
 import { World as Store } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
-import type { Entity } from '../../domain/entities';
+import type { Entity, EventEntity } from '../../domain/entities';
 
 @injectable()
 export class DatMenuSystem implements ISystem {
@@ -15,7 +15,7 @@ export class DatMenuSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('event')
-        event: Store<Entity>,
+        event: Store<EventEntity>,
         @inject('Store')
         @named('store')
         store: Store<Entity>,

@@ -491,7 +491,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		else
 		{
 			// Look in camera's direction
-			this.viewVector = new THREE.Vector3().subVectors(this.position, this.world.camera.position);
+			this.viewVector = new THREE.Vector3().subVectors(this.position, this.world.cameraProvider.camera.position);
 			this.getWorldPosition(this.world.cameraOperator.target);
 		}
 		

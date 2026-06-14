@@ -5,7 +5,7 @@ import { World } from 'miniplex';
 import Swal from 'sweetalert2';
 
 import type { ISystem } from "../../domain/interfaces/system";
-import type { Entity } from '../../domain/entities';
+import type { Entity, EventEntity } from '../../domain/entities';
 import type { ControlItem } from '../../domain/interfaces/control-item';
 
 @injectable()
@@ -17,7 +17,7 @@ export class HudSystem implements ISystem {
         store: World<Entity>,
         @inject('Store')
         @named('event')
-        private event: World<Entity>,
+        private event: World<EventEntity>,
     ) {
         // UI
         $(`	<div id="ui-container" style="display: none;">

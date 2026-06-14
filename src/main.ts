@@ -6,6 +6,7 @@ import type { ISystem } from './domain/interfaces/system';
 import type { ICanvasProvider } from "./domain/interfaces/canvas-provider";
 
 import type { ISceneProvider } from "./application/interfaces/scene-provider";
+import type { ICameraProvider } from "./application/interfaces/camera-provider";
 import { CanvasProvider } from "./application/canvas-provider";
 import { SystemManager } from './application/system-manager';
 
@@ -19,6 +20,7 @@ import { DatMenuSystem } from "./application/systems/dat-menu";
 import { InputSystem } from "./application/systems/input";
 
 import { SceneAdaptor } from "./application/oop-adaptor/scene";
+import { RendererAdaptor } from "./application/oop-adaptor/renderer";
 
 import './css/main.css';
 
@@ -27,8 +29,10 @@ const container: Container = new Container();
 container.bind(SystemManager).toSelf();
 container.bind<ICanvasProvider>('CanvasProvider').to(CanvasProvider).inSingletonScope();
 container.bind<SceneAdaptor>('SceneAdaptor').to(SceneAdaptor).inSingletonScope();
+container.bind<RendererAdaptor>('RendererAdaptor').to(RendererAdaptor).inSingletonScope();
 
 container.bind<ISceneProvider>('SceneProvider').toService('SceneAdaptor');
+container.bind<ICameraProvider>('CameraProvider').toService('RendererAdaptor');
 
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 
@@ -45,6 +49,7 @@ container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LegacyWorldSystem).inSingletonScope();
+container.bind<ISystem>('System').toService('RendererAdaptor');
 container.bind<ISystem>('System').to(InputSystem).inSingletonScope();
 container.bind<ISystem>('System').to(StatsUiSystem).inSingletonScope();
 container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
