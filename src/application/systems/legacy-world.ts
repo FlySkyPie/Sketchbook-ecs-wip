@@ -77,15 +77,6 @@ export class LegacyWorldSystem implements ISystem {
     public dispose(): Promise<void> | void {/** Not Behavior */ }
 
     private handleInputEvent(event: With<Entity, "eventKind" | "eventPaylod">) {
-        /**
-         * @todo implement the handle of following events:
-         * input-keyboard
-         * input-mouse-button
-         * input-mouse-move
-         * input-mouse-wheel
-         * input-receiver-init
-         * input-receiver-update
-         */
         if (event.eventKind === 'input-mouse-button') {
             const { event: e, code, pressed } = event.eventPaylod;
             this.world.inputReceiver.handleMouseButton(e, code, pressed);
@@ -101,6 +92,13 @@ export class LegacyWorldSystem implements ISystem {
         if (event.eventKind === 'input-mouse-wheel') {
             const { event: e, value } = event.eventPaylod;
             this.world.inputReceiver.handleMouseWheel(e, value);
+        }
+        if (event.eventKind === 'input-receiver-init') {
+            this.world.inputReceiver.inputReceiverInit();
+        }
+        if (event.eventKind === 'input-receiver-update') {
+            const { timeStep } = event.eventPaylod;
+            this.world.inputReceiver.inputReceiverUpdate(timeStep);
         }
     }
 }
