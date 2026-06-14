@@ -33,7 +33,7 @@ container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LegacyWorldSystem).inSingletonScope();
-// container.bind<ISystem>('System').to(InputSystem).inSingletonScope();
+container.bind<ISystem>('System').to(InputSystem).inSingletonScope();
 container.bind<ISystem>('System').to(StatsUiSystem).inSingletonScope();
 container.bind<ISystem>('System').to(PostSystem).inSingletonScope();
 

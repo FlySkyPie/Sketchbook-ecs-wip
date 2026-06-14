@@ -284,7 +284,6 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			{
 				this.resetControls();
 				this.world.cameraOperator.characterCaller = this;
-				this.world.inputManager.setInputReceiver(this.world.cameraOperator);
 				
 				this.world.setInputReceiver(this.world.cameraOperator);
 				this.world.cameraOperator.inputReceiverInit();
@@ -385,8 +384,6 @@ export class Character extends THREE.Object3D implements IWorldEntity
 	{
 		if (this.world !== undefined)
 		{
-			this.world.inputManager.setInputReceiver(this);
-
 			this.world.setInputReceiver(this);
 			this.inputReceiverInit();
 		}
@@ -973,10 +970,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 		}
 		else
 		{
-			if (world.inputManager.inputReceiver === this)
-			{
-				world.inputManager.inputReceiver = undefined;
-			}
+			world.inputReceiver = world.cameraOperator;
 
 			world.physicsWorld.removeEventListener('preStep',this.handlePreStep);
 			world.physicsWorld.removeEventListener('postStep',this.handlePostStep);

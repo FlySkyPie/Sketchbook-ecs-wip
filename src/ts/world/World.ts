@@ -14,7 +14,6 @@ import { Detector } from '../../lib/utils/Detector';
 import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
 import * as _ from 'lodash';
 
-import { InputManager } from '../core/InputManager';
 import * as Utils from '../core/FunctionLibrary';
 import { LoadingManager } from '../core/LoadingManager';
 import { InfoStack } from '../core/InfoStack';
@@ -50,7 +49,6 @@ export class World
 	public sinceLastFrame: number;
 	public justRendered: boolean;
 	public params: any;
-	public inputManager: InputManager;
 	public cameraOperator: CameraOperator;
 	public timeScaleTarget: number = 1;
 	public console: InfoStack;
@@ -152,7 +150,6 @@ export class World
 		};
 
 		// Initialization
-		this.inputManager = new InputManager(this, this.renderer.domElement);
 		this.cameraOperator = new CameraOperator(this, this.camera, this.params.Mouse_Sensitivity);
 		this.sky = new Sky(this);
 		
@@ -181,6 +178,7 @@ export class World
 		}
 
 		this.inputReceiver=this.cameraOperator;
+		this.cameraOperator.inputReceiverInit();
 	}
 
 	// Update
@@ -188,6 +186,8 @@ export class World
 	public update(timeStep: number, unscaledTimeStep: number): void
 	{
 		this.updatePhysics(timeStep);
+
+		this.inputReceiver.inputReceiverUpdate(unscaledTimeStep);
 
 		// Update registred objects
 		this.updatables.forEach((entity) => {
@@ -485,7 +485,6 @@ export class World
 	public updatePointerLock(enabled: boolean): void
 	{
 		this.params.Pointer_Lock = enabled;
-		this.inputManager.setPointerLock(enabled);
 	}
 
 	public updateMouseSensitivity(value: number): void
