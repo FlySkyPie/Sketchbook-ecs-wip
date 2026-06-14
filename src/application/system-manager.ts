@@ -6,6 +6,7 @@ import type { ISystem } from '../domain/interfaces/system';
 export class SystemManager {
     private isRunning = false;
     private animationHandler: number | null = null;
+    private previousTime: number = 0;
 
 
     constructor(
@@ -19,6 +20,7 @@ export class SystemManager {
             return;
         }
         this.isRunning = true;
+        this.previousTime = 0;
         this.animationHandler = requestAnimationFrame(this.handleTick);
     };
 
@@ -38,17 +40,18 @@ export class SystemManager {
             return;
         }
 
+        // Calculate delta time since last frame, capped at 100ms to prevent
+        // large jumps (e.g., when the tab was in the background)
+        const delta = Math.min(time - this.previousTime, 100);
+        this.previousTime = time;
+
         for (let index = 0; index < this.systems.length; index++) {
             const system = this.systems[index];
             try {
-                /**
-                 * @todo Store privous time and calculate delta time
-                 */
-                system.update(time, NaN);
+                system.update(time, delta);
             } catch (error) {
-
+                console.error(`Error in system ${system.constructor?.name ?? index}:`, error);
             }
-
         }
 
         requestAnimationFrame(this.handleTick);
