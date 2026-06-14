@@ -65,18 +65,10 @@ export class InputSystem implements ISystem {
         }
 
         this.event.add({ eventKind: 'input-mouse-button', eventPaylod: { event, code: 'mouse' + event.button, pressed: true } })
-        /**
-         * @todo Replace all `this.inputReceiver*` with event pattern like above did.
-         */
-        // if (this.inputReceiver !== undefined) {
-        //     this.inputReceiver.handleMouseButton(event, 'mouse' + event.button, true);
-        // }
     }
 
     private handleMouseMove = (event: MouseEvent): void => {
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleMouseMove(event, event.movementX, event.movementY);
-        }
+        this.event.add({ eventKind: 'input-mouse-move', eventPaylod: { event, deltaX: event.movementX, deltaY: event.movementY } })
     }
 
     private handleMouseUp = (event: MouseEvent): void => {
@@ -85,26 +77,18 @@ export class InputSystem implements ISystem {
             this.domElement.removeEventListener('mouseup', this.handleMouseUp, false);
         }
 
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleMouseButton(event, 'mouse' + event.button, false);
-        }
+        this.event.add({ eventKind: 'input-mouse-button', eventPaylod: { event, code: 'mouse' + event.button, pressed: false } })
     }
 
     private handleKeyDown = (event: KeyboardEvent): void => {
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleKeyboardEvent(event, event.code, true);
-        }
+        this.event.add({ eventKind: 'input-keyboard', eventPaylod: { event, code: event.code, pressed: true } })
     }
 
     private handleKeyUp = (event: KeyboardEvent): void => {
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleKeyboardEvent(event, event.code, false);
-        }
+        this.event.add({ eventKind: 'input-keyboard', eventPaylod: { event, code: event.code, pressed: false } })
     }
 
     private handleMouseWheelMove = (event: WheelEvent): void => {
-        if (this.inputReceiver !== undefined) {
-            this.inputReceiver.handleMouseWheel(event, event.deltaY);
-        }
+        this.event.add({ eventKind: 'input-mouse-wheel', eventPaylod: { event, value: event.deltaY } })
     }
 }
