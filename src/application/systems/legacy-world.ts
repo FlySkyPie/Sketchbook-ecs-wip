@@ -6,6 +6,7 @@ import type { ISystem } from "../../domain/interfaces/system";
 import type { SkyProvider } from '../interfaces/sky-provider';
 import type { ISceneProvider } from '../interfaces/scene-provider';
 import type { ICameraProvider } from '../interfaces/camera-provider';
+import type { ILoadingProvider } from '../interfaces/loading-provider';
 
 import { World } from "../../ts/world/World";
 import { Entity } from '../../domain/entities';
@@ -32,12 +33,15 @@ export class LegacyWorldSystem implements ISystem {
         cameraProvider: ICameraProvider,
         @inject('SkyProvider')
         skyProvider: SkyProvider,
+        @inject('LoadingProvider')
+        loadingProvider: ILoadingProvider,
     ) {
         this.world = new World(
             event,
             sceneProvider,
             cameraProvider,
             skyProvider,
+            loadingProvider,
             'assets/world.glb'
         );
         this.eventQuery = store.with('eventKind', 'eventPaylod');

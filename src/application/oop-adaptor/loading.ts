@@ -70,6 +70,7 @@ export class LoadingAdaptor implements ISystem, ILoadingProvider {
             }
         }
 
+        let total = 0;
         let isLoading = false;
         for (const asset of this.loadingQuery) {
             const next = updated.get(asset.url);
@@ -80,16 +81,19 @@ export class LoadingAdaptor implements ISystem, ILoadingProvider {
             if (asset.loadingStatus === 'loading') {
                 isLoading = true;
             }
+            total += 1;
         }
 
-        if (!isLoading) {
+        if (!isLoading && total > 0) {
             for (const asset of this.loadingQuery) {
                 this.store.addComponent(asset, "isBatchChecked", true)
             }
             this.event.add({ eventKind: 'loaded-asset-batch', eventPaylod: null });
-         
+
             // Legacy behavior
-            this.event.add({eventKind:'display-alert',eventPaylod:'welcome'});
+            this.event.add({ eventKind: 'display-alert', eventPaylod: 'welcome' });
+            this.event.add({ eventKind: 'hud-visible', eventPaylod: true });
+            this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false });
         }
     }
     public dispose(): Promise<void> | void {/** Not Behavior */ }

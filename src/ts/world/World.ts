@@ -12,7 +12,6 @@ import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
 import * as _ from 'lodash';
 
 import * as Utils from '../core/FunctionLibrary';
-import { LoadingManager } from '../core/LoadingManager';
 import { InfoStack } from '../core/InfoStack';
 import { IWorldEntity } from '../interfaces/IWorldEntity';
 import { IUpdatable } from '../interfaces/IUpdatable';
@@ -27,6 +26,7 @@ import type { IInputReceiver } from '../interfaces/IInputReceiver';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 import type { ICameraProvider } from '../../application/interfaces/camera-provider';
 import type { SkyProvider } from '../../application/interfaces/sky-provider';
+import type { ILoadingProvider } from '../../application/interfaces/loading-provider';
 
 export class World
 {
@@ -64,6 +64,7 @@ export class World
 		public sceneProvider: ISceneProvider,
 		public cameraProvider: ICameraProvider,
 		public skyProvider: SkyProvider,
+		private loadingProvider: ILoadingProvider,
 		worldScenePath?: string,)
 	{
 		// WebGL not supported
@@ -110,17 +111,9 @@ export class World
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
 		{
-			let loadingManager = new LoadingManager(this.event);
-			loadingManager.onFinishedCallback = () =>
-			{
-				this.update(1, 1);
-				this.setTimeScale(1);
-	
-				this.event.add({eventKind:'display-alert',eventPaylod:'welcome'});
-			};
-			loadingManager.loadGLTF(worldScenePath, (gltf) =>
+			this.loadingProvider.loadGLTF(worldScenePath, (gltf) =>
 				{
-					this.loadScene(loadingManager, gltf);
+					this.loadScene(this.loadingProvider, gltf);
 				}
 			);
 		}
@@ -261,7 +254,7 @@ export class World
 		_.pull(this.updatables, registree);
 	}
 
-	public loadScene(loadingManager: LoadingManager, gltf: GLTF): void
+	public loadScene(loadingManager: ILoadingProvider, gltf: GLTF): void
 	{
 		/**
 		 * In legacy implementation would directly using the loaded instance,
@@ -356,14 +349,13 @@ export class World
 		if (defaultScenarioID !== undefined) this.launchScenario(defaultScenarioID, loadingManager);
 	}
 	
-	public launchScenario(scenarioID: string, loadingManager?: LoadingManager): void
+	public launchScenario(scenarioID: string, loadingManager: ILoadingProvider): void
 	{
 		this.lastScenarioID = scenarioID;
 
 		this.clearEntities();
 
 		// Launch default scenario
-		if (!loadingManager) loadingManager = new LoadingManager(this.event);
 		for (const scenario of this.scenarios) {
 			if (scenario.id === scenarioID || scenario.spawnAlways) {
 				scenario.launch(loadingManager, this);
@@ -376,7 +368,7 @@ export class World
 		if (this.lastScenarioID !== undefined)
 		{
 			document.exitPointerLock();
-			this.launchScenario(this.lastScenarioID);
+			this.launchScenario(this.lastScenarioID,this.loadingProvider);
 		}
 		else
 		{
