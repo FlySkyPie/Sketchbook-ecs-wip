@@ -22,7 +22,8 @@ type SkyEntity = With<Entity,
     "threeCsm" |
     "threePosition" |
     "threeHemisphereLight" |
-    "sphericalAngle">;
+    "sphericalAngle" |
+    "isSky">;
 
 @injectable()
 export class SkyAdaptor implements ISystem, SkyProvider {
@@ -47,7 +48,8 @@ export class SkyAdaptor implements ISystem, SkyProvider {
             'threeCsm',
             'threePosition',
             'threeHemisphereLight',
-            'sphericalAngle');
+            'sphericalAngle',
+            'isSky');
     }
     public init(): Promise<void> | void {
         const threeShaderMaterial = new ShaderMaterial({
@@ -106,6 +108,7 @@ export class SkyAdaptor implements ISystem, SkyProvider {
             threePosition,
             threeHemisphereLight,
             sphericalAngle,
+            isSky: true,
         });
         this.refreshSunPosition(entity);
 

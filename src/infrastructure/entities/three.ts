@@ -14,4 +14,6 @@ export interface ThreeEntity {
     threeHemisphereLight?: HemisphereLight;
 
     isOcean?: true;
+
+    isSky?: true;
 };

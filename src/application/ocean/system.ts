@@ -8,7 +8,6 @@ import type { ISystem } from "../../domain/interfaces/system";
 import type { Entity } from "../../infrastructure/entities";
 
 import type { ICameraProvider } from '../interfaces/camera-provider';
-import type { SkyProvider } from '../interfaces/sky-provider';
 import type { ISceneProvider } from '../interfaces/scene-provider';
 
 import { uniforms } from "./uniforms";
@@ -19,6 +18,7 @@ import vertexShader from './shader.vert?raw';
 export class OceanSystem implements ISystem {
     private eventQuery: Query<With<Entity, "eventKind" | "eventPaylod">>;
     private oceanQuery: Query<With<Entity, "threeMesh" | "threeShaderMaterial" | "isOcean">>;
+    private skyQuery: Query<With<Entity, "threePosition" | "isSky">>;
     private loader: ObjectLoader;
     constructor(
         @inject('Store')
@@ -26,13 +26,12 @@ export class OceanSystem implements ISystem {
         private store: Store<Entity>,
         @inject('CameraProvider')
         private cameraProvider: ICameraProvider,
-        @inject('SkyProvider')
-        private skyProvider: SkyProvider,
         @inject('SceneProvider')
         private sceneProvider: ISceneProvider,
     ) {
         this.eventQuery = store.with('eventKind', 'eventPaylod');
         this.oceanQuery = store.with('threeMesh', 'threeShaderMaterial', 'isOcean');
+        this.skyQuery = store.with('threePosition', 'isSky');
         this.loader = new ObjectLoader();
     }
     public init(): Promise<void> | void {/** Not Behavior */ }
@@ -67,11 +66,23 @@ export class OceanSystem implements ISystem {
             }
         }
 
+        let _threeShaderMaterial: ShaderMaterial | null = null;
         for (const { threeShaderMaterial } of this.oceanQuery) {
-            threeShaderMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
-            threeShaderMaterial.uniforms.lightDir.value.copy(new Vector3().copy(this.skyProvider.sunPosition).normalize());
-            threeShaderMaterial.uniforms.iGlobalTime.value = time * 0.001;
+            _threeShaderMaterial = threeShaderMaterial;
+
         }
+
+        for (const { threePosition } of this.skyQuery) {
+            if (!_threeShaderMaterial) {
+                break;
+            }
+
+            _threeShaderMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
+            _threeShaderMaterial.uniforms.lightDir.value.copy(new Vector3().copy(threePosition).normalize());
+            _threeShaderMaterial.uniforms.iGlobalTime.value = time * 0.001;
+        }
+
+
     }
     public dispose(): Promise<void> | void {/** Not Behavior */ }
 }
