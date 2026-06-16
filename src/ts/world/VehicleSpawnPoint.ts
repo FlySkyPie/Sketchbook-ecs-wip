@@ -10,7 +10,7 @@ import * as Utils from '../core/FunctionLibrary';
 import { Vehicle } from '../vehicles/Vehicle';
 import { Character } from '../characters/Character';
 import { FollowPath } from '../characters/character_ai/FollowPath';
-import { LoadingManager } from '../core/LoadingManager';
+import type { LoadingProvider } from '../../application/interfaces/loading-provider';
 import { IWorldEntity } from '../interfaces/IWorldEntity';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
@@ -27,7 +27,7 @@ export class VehicleSpawnPoint implements ISpawnPoint
 		this.object = object;
 	}
 
-	public spawn(loadingManager: LoadingManager, world: World): void
+	public spawn(loadingManager: LoadingProvider, world: World): void
 	{
 		loadingManager.loadGLTF('assets/' + this.type + '.glb', (model: GLTF) =>
 		{

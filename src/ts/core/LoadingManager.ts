@@ -1,12 +1,10 @@
 import type { GLTF, } from 'three/examples/jsm/loaders/GLTFLoader';
 import { World as Store } from 'miniplex';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
-import Swal from 'sweetalert2';
 
 import type { EventEntity } from '../../domain/events';
 
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
-import { Scenario } from '../world/Scenario';
 
 export class LoadingManager {
 	public firstLoad: boolean = true;
@@ -60,22 +58,6 @@ export class LoadingManager {
 			}
 
 			this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: false })
-		}
-	}
-
-	public createWelcomeScreenCallback(scenario: Scenario): void {
-		if (this.onFinishedCallback === undefined) {
-			this.onFinishedCallback = () => {
-				Swal.fire({
-					title: scenario.descriptionTitle,
-					html: scenario.descriptionContent,
-					confirmButtonText: 'Play',
-					buttonsStyling: false,
-					onClose: () => {
-						this.event.add({ eventKind: 'hud-visible', eventPaylod: true })
-					}
-				});
-			};
 		}
 	}
 

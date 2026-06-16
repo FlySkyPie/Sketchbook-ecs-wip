@@ -2,7 +2,7 @@ import { ISpawnPoint } from '../interfaces/ISpawnPoint';
 import * as THREE from 'three';
 import { World } from './World';
 import { Character } from '../characters/Character';
-import { LoadingManager } from '../core/LoadingManager';
+import type { LoadingProvider } from '../../application/interfaces/loading-provider';
 import * as Utils from '../core/FunctionLibrary';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 
@@ -15,7 +15,7 @@ export class CharacterSpawnPoint implements ISpawnPoint
 		this.object = object;
 	}
 	
-	public spawn(loadingManager: LoadingManager, world: World): void
+	public spawn(loadingManager: LoadingProvider, world: World): void
 	{
 		loadingManager.loadGLTF('assets/boxman.glb', (model) =>
 		{

@@ -1,7 +1,7 @@
 import { World } from '../world/World';
-import { LoadingManager } from '../core/LoadingManager';
+import type { LoadingProvider } from '../../application/interfaces/loading-provider';
 
 export interface ISpawnPoint
 {
-	spawn(loadingManager: LoadingManager, world: World): void;
+	spawn(loadingManager: LoadingProvider, world: World): void;
 }

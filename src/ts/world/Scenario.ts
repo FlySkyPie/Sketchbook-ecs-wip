@@ -2,7 +2,7 @@ import { ISpawnPoint } from '../interfaces/ISpawnPoint';
 import { VehicleSpawnPoint } from './VehicleSpawnPoint';
 import { CharacterSpawnPoint } from './CharacterSpawnPoint';
 import { World } from '../world/World';
-import { LoadingManager } from '../core/LoadingManager';
+import type { LoadingProvider } from '../../application/interfaces/loading-provider';
 import { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Scenario
@@ -107,7 +107,7 @@ export class Scenario
 		// this.world.scenarioGUIFolder.add(this.world.params, this.name);
 	}
 
-	public launch(loadingManager: LoadingManager, world: World): void
+	public launch(loadingManager: LoadingProvider, world: World): void
 	{
 		this.spawnPoints.forEach((sp) => {
 			sp.spawn(loadingManager, world);
@@ -115,7 +115,8 @@ export class Scenario
 
 		if (!this.spawnAlways)
 		{
-			loadingManager.createWelcomeScreenCallback(this);
+			// Ignore for now, the scenario mechanism is less priority.
+			// loadingManager.createWelcomeScreenCallback(this);
 
 			world.cameraOperator.theta = this.initialCameraAngle;
 			world.cameraOperator.phi = 15;
