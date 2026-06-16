@@ -7,6 +7,7 @@ import type { ICanvasProvider } from "./domain/interfaces/canvas-provider";
 
 import type { ISceneProvider } from "./application/interfaces/scene-provider";
 import type { ICameraProvider } from "./application/interfaces/camera-provider";
+import type { ILoadingProvider } from "./application/interfaces/loading-provider";
 import { CanvasProvider } from "./application/canvas-provider";
 import { SystemManager } from './application/system-manager';
 
@@ -23,6 +24,7 @@ import { OceanSystem } from "./application/ocean/system";
 import { SceneAdaptor } from "./application/oop-adaptor/scene";
 import { RendererAdaptor } from "./application/oop-adaptor/renderer";
 import { SkyAdaptor } from "./application/sky/adaptor";
+import { LoadingAdaptor } from "./application/oop-adaptor/loading";
 
 import './css/main.css';
 
@@ -33,11 +35,12 @@ container.bind<ICanvasProvider>('CanvasProvider').to(CanvasProvider).inSingleton
 container.bind<SceneAdaptor>('SceneAdaptor').to(SceneAdaptor).inSingletonScope();
 container.bind<RendererAdaptor>('RendererAdaptor').to(RendererAdaptor).inSingletonScope();
 container.bind<SkyAdaptor>('SkyAdaptor').to(SkyAdaptor).inSingletonScope();
-
+container.bind<LoadingAdaptor>('LoadingAdaptor').to(LoadingAdaptor).inSingletonScope();
 
 container.bind<ISceneProvider>('SceneProvider').toService('SceneAdaptor');
 container.bind<ICameraProvider>('CameraProvider').toService('RendererAdaptor');
 container.bind<ICameraProvider>('SkyProvider').toService('SkyAdaptor');
+container.bind<ILoadingProvider>('LoadingProvider').toService('LoadingAdaptor');
 
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 
@@ -51,6 +54,7 @@ container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("event");
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
 container.bind<ISystem>('System').toService('SceneAdaptor');
 container.bind<ISystem>('System').toService('SkyProvider');
+container.bind<ISystem>('System').toService('LoadingProvider');
 container.bind<ISystem>('System').to(OceanSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();

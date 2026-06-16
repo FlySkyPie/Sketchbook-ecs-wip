@@ -2,7 +2,7 @@ import { ISpawnPoint } from '../interfaces/ISpawnPoint';
 import { VehicleSpawnPoint } from './VehicleSpawnPoint';
 import { CharacterSpawnPoint } from './CharacterSpawnPoint';
 import { World } from '../world/World';
-import type { LoadingProvider } from '../../application/interfaces/loading-provider';
+import type { ILoadingProvider } from '../../application/interfaces/loading-provider';
 import { ISceneProvider } from '../../application/interfaces/scene-provider';
 
 export class Scenario
@@ -107,7 +107,7 @@ export class Scenario
 		// this.world.scenarioGUIFolder.add(this.world.params, this.name);
 	}
 
-	public launch(loadingManager: LoadingProvider, world: World): void
+	public launch(loadingManager: ILoadingProvider, world: World): void
 	{
 		this.spawnPoints.forEach((sp) => {
 			sp.spawn(loadingManager, world);

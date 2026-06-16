@@ -17,8 +17,16 @@ import type { InputMouseWheel } from "./input-mouse-wheel";
 import type { InputReceiverInit } from "./input-receiver-init";
 import type { InputReceiverUpdate } from "./input-receiver-update";
 import type { LegacyCreateOcean } from "./legacy-create-ocean";
+import type { LoadAssetDone } from "./load-asset-done";
+import type { LoadAssetFailed } from "./load-asset-failed";
+import type { LoadAsset } from "./load-asset";
+import type { LoadedAssetBatch } from "./loaded-asset-batch";
 
 export type EventEntity =
+    | LoadAsset
+    | LoadAssetDone
+    | LoadAssetFailed
+    | LoadedAssetBatch
     | LegacyCreateOcean
     | DisplayAlert
     | InputKeyboard

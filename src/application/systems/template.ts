@@ -2,6 +2,7 @@ import { World as Store } from 'miniplex';
 import { inject, injectable, named } from 'inversify';
 
 import type { ISystem } from "../../domain/interfaces/system";
+import type { EventEntity } from '../../domain/events';
 
 import type { Entity } from "../../infrastructure/entities";
 
@@ -14,7 +15,7 @@ export class TemplateSystem implements ISystem {
     constructor(
         @inject('Store')
         @named('event')
-        event: Store<Entity>,
+        event: Store<EventEntity>,
         @inject('Store')
         @named('store')
         store: Store<Entity>,
