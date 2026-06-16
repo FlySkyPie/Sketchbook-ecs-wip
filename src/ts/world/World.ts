@@ -23,7 +23,6 @@ import { BoxCollider } from '../physics/colliders/BoxCollider';
 import { TrimeshCollider } from '../physics/colliders/TrimeshCollider';
 import { Vehicle } from '../vehicles/Vehicle';
 import { Scenario } from './Scenario';
-import { Ocean } from './Ocean';
 import type { IInputReceiver } from '../interfaces/IInputReceiver';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 import type { ICameraProvider } from '../../application/interfaces/camera-provider';
