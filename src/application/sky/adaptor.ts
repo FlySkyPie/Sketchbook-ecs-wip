@@ -8,13 +8,21 @@ import type { ISystem } from "../../domain/interfaces/system";
 
 import type { SkyProvider } from '../interfaces/sky-provider';
 import type { Entity } from "../../infrastructure/entities";
-import { ISceneProvider } from "../interfaces/scene-provider";
-import { ICameraProvider } from "../interfaces/camera-provider";
+import type { ISceneProvider } from "../interfaces/scene-provider";
+import type { ICameraProvider } from "../interfaces/camera-provider";
 
 import { uniforms } from "./uniforms";
 import fragmentShader from './shader.frag?raw';
 import vertexShader from './shader.vert?raw';
 import { SkyUtilities } from './utilities';
+
+type SkyEntity = With<Entity,
+    "threeMesh" |
+    "threeShaderMaterial" |
+    "threeCsm" |
+    "threePosition" |
+    "threeHemisphereLight" |
+    "sphericalAngle">;
 
 @injectable()
 export class SkyAdaptor implements ISystem, SkyProvider {
@@ -22,13 +30,7 @@ export class SkyAdaptor implements ISystem, SkyProvider {
     private threeCsm: CSM | null = null;
 
     private eventQuery: Query<With<Entity, "eventKind" | "eventPaylod">>;
-    private skyQuery: Query<With<Entity,
-        'threeMesh' |
-        'threeShaderMaterial' |
-        'threeCsm' |
-        'threePosition' |
-        'threeHemisphereLight' |
-        'sphericalAngle'>>;
+    private skyQuery: Query<SkyEntity>;
     constructor(
         @inject('Store')
         @named('store')
@@ -97,7 +99,7 @@ export class SkyAdaptor implements ISystem, SkyProvider {
 
         const threePosition = new Vector3();
 
-        this.store.add({
+        const entity = this.store.add({
             threeMesh,
             threeShaderMaterial,
             threeCsm,
@@ -105,14 +107,17 @@ export class SkyAdaptor implements ISystem, SkyProvider {
             threeHemisphereLight,
             sphericalAngle,
         });
+        this.refreshSunPosition(entity);
+
         this.threePosition = threePosition;
         this.threeCsm = threeCsm;
     }
     public preload(): Promise<void> | void {/** Not Behavior */ }
     public create(): Promise<void> | void {/** Not Behavior */ }
     public update(time: number, delta: number): void {
-        let newPhi: number | null = null
-        let newTheta: number | null = null
+        let newPhi: number | null = null;
+        let newTheta: number | null = null;
+        let newShadowEnable: boolean | null = null;
         for (const event of this.eventQuery) {
             if (event.eventKind === 'update-sun-elevation') {
                 newPhi = event.eventPaylod;
@@ -120,8 +125,18 @@ export class SkyAdaptor implements ISystem, SkyProvider {
             if (event.eventKind === 'update-sun-rotation') {
                 newTheta = event.eventPaylod;
             }
+            if (event.eventKind === 'update-shadows') {
+                newShadowEnable = event.eventPaylod;
+
+            }
         }
-        for (const { sphericalAngle, threeShaderMaterial, threePosition, threeHemisphereLight } of this.skyQuery) {
+        for (const entity of this.skyQuery) {
+            const { sphericalAngle, threeHemisphereLight, threeCsm } = entity;
+            if (newShadowEnable !== null) {
+                threeCsm.lights.forEach((light) => {
+                    light.castShadow = newShadowEnable;
+                });
+            }
             if (newPhi !== null) {
                 sphericalAngle.phi = newPhi;
 
@@ -131,17 +146,8 @@ export class SkyAdaptor implements ISystem, SkyProvider {
                 sphericalAngle.theta = newTheta;
             }
 
-            //refreshSunPosition
             if (newPhi !== null || newTheta !== null) {
-                const sunDistance = 10;
-                const { phi, theta } = sphericalAngle;
-
-                threePosition.x = sunDistance * Math.sin(theta * Math.PI / 180) * Math.cos(phi * Math.PI / 180);
-                threePosition.y = sunDistance * Math.sin(phi * Math.PI / 180);
-                threePosition.z = sunDistance * Math.cos(theta * Math.PI / 180) * Math.cos(phi * Math.PI / 180);
-
-                threeShaderMaterial.uniforms.sunPosition.value.copy(threePosition);
-                threeShaderMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
+                this.refreshSunPosition(entity);
             }
 
             this.csm.update(this.cameraProvider.camera.matrix);
@@ -161,5 +167,17 @@ export class SkyAdaptor implements ISystem, SkyProvider {
             return this.threeCsm
         }
         throw new Error('The system is not initialize or already disposed.');
+    }
+
+    private refreshSunPosition(entity: SkyEntity) {
+        const { sphericalAngle: { phi, theta }, threePosition, threeShaderMaterial } = entity;
+        const sunDistance = 10;
+
+        threePosition.x = sunDistance * Math.sin(theta * Math.PI / 180) * Math.cos(phi * Math.PI / 180);
+        threePosition.y = sunDistance * Math.sin(phi * Math.PI / 180);
+        threePosition.z = sunDistance * Math.cos(theta * Math.PI / 180) * Math.cos(phi * Math.PI / 180);
+
+        threeShaderMaterial.uniforms.sunPosition.value.copy(threePosition);
+        threeShaderMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
     }
 }

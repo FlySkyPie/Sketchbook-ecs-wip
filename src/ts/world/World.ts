@@ -23,15 +23,14 @@ import { BoxCollider } from '../physics/colliders/BoxCollider';
 import { TrimeshCollider } from '../physics/colliders/TrimeshCollider';
 import { Vehicle } from '../vehicles/Vehicle';
 import { Scenario } from './Scenario';
-import { Sky } from './Sky';
 import { Ocean } from './Ocean';
 import type { IInputReceiver } from '../interfaces/IInputReceiver';
 import type { ISceneProvider } from '../../application/interfaces/scene-provider';
 import type { ICameraProvider } from '../../application/interfaces/camera-provider';
+import type { SkyProvider } from '../../application/interfaces/sky-provider';
 
 export class World
 {
-	public sky: Sky;
 	public physicsWorld: CANNON.World;
 	public parallelPairs: any[];
 	public physicsFrameRate: number;
@@ -65,6 +64,7 @@ export class World
 		private event: Store<EventEntity>,
 		public sceneProvider: ISceneProvider,
 		public cameraProvider: ICameraProvider,
+		public skyProvider: SkyProvider,
 		worldScenePath?: string,)
 	{
 		// WebGL not supported
@@ -107,7 +107,6 @@ export class World
 
 		// Initialization
 		this.cameraOperator = new CameraOperator(this, this.cameraProvider.camera, this.params.Mouse_Sensitivity);
-		this.sky = new Sky(cameraProvider, sceneProvider);
 		
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
@@ -144,8 +143,6 @@ export class World
 		this.updatePhysics(timeStep);
 
 		this.inputReceiver.inputReceiverUpdate(unscaledTimeStep);
-
-		this.sky.update(timeStep);
 
 		// Update registred objects
 		this.updatables.forEach((entity) => {
@@ -273,7 +270,7 @@ export class World
 				if (child.type === 'Mesh')
 				{
 					Utils.setupMeshProperties(child);
-					this.sky.csm.setupMaterial(child.material);
+					this.skyProvider.csm.setupMaterial(child.material);
 
 					if (child.material.name === 'ocean')
 					{
@@ -409,25 +406,6 @@ export class World
 		this.timeScaleTarget = value;
 	}
 
-	public updateSunElevation(value: number): void
-	{
-		this.params.Sun_Elevation = value;
-		this.sky.phi = value;
-	}
-
-	public updateSunRotation(value: number): void
-	{
-		this.params.Sun_Rotation = value;
-		this.sky.theta = value;
-	}
-
-	public updateShadows(enabled: boolean): void
-	{
-		this.params.Shadows = enabled;
-		this.sky.csm.lights.forEach((light) => {
-			light.castShadow = enabled;
-		});
-	}
 
 	public updatePointerLock(enabled: boolean): void
 	{

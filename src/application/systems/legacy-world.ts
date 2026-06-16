@@ -3,7 +3,7 @@ import { inject, injectable, named } from 'inversify';
 import { World as Store } from 'miniplex';
 
 import type { ISystem } from "../../domain/interfaces/system";
-import type { ICanvasProvider } from '../../domain/interfaces/canvas-provider';
+import type { SkyProvider } from '../interfaces/sky-provider';
 import type { ISceneProvider } from '../interfaces/scene-provider';
 import type { ICameraProvider } from '../interfaces/camera-provider';
 
@@ -29,11 +29,14 @@ export class LegacyWorldSystem implements ISystem {
         sceneProvider: ISceneProvider,
         @inject('CameraProvider')
         cameraProvider: ICameraProvider,
+        @inject('SkyProvider')
+        skyProvider: SkyProvider,
     ) {
         this.world = new World(
             event,
             sceneProvider,
             cameraProvider,
+            skyProvider,
             'assets/world.glb'
         );
         this.eventQuery = store.with('eventKind', 'eventPaylod');
@@ -64,15 +67,6 @@ export class LegacyWorldSystem implements ISystem {
         for (const event of this.eventQuery) {
             if (event.eventKind === 'update-time-scale') {
                 this.world.updateTimeScale(event.eventPaylod);
-            }
-            if (event.eventKind === 'update-sun-elevation') {
-                this.world.updateSunElevation(event.eventPaylod);
-            }
-            if (event.eventKind === 'update-sun-rotation') {
-                this.world.updateSunRotation(event.eventPaylod);
-            }
-            if (event.eventKind === 'update-shadows') {
-                this.world.updateShadows(event.eventPaylod);
             }
             if (event.eventKind === 'update-pointer-lock') {
                 this.world.updatePointerLock(event.eventPaylod);

@@ -956,7 +956,7 @@ export class Character extends THREE.Object3D implements IWorldEntity
 			// Shadow cascades
 			this.materials.forEach((mat) =>
 			{
-				world.sky.csm.setupMaterial(mat);
+				world.skyProvider.csm.setupMaterial(mat);
 			});
 
 			world.physicsWorld.addEventListener('preStep',this.handlePreStep);

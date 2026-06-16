@@ -21,6 +21,7 @@ import { InputSystem } from "./application/systems/input";
 
 import { SceneAdaptor } from "./application/oop-adaptor/scene";
 import { RendererAdaptor } from "./application/oop-adaptor/renderer";
+import { SkyAdaptor } from "./application/sky/adaptor";
 
 import './css/main.css';
 
@@ -30,9 +31,12 @@ container.bind(SystemManager).toSelf();
 container.bind<ICanvasProvider>('CanvasProvider').to(CanvasProvider).inSingletonScope();
 container.bind<SceneAdaptor>('SceneAdaptor').to(SceneAdaptor).inSingletonScope();
 container.bind<RendererAdaptor>('RendererAdaptor').to(RendererAdaptor).inSingletonScope();
+container.bind<SkyAdaptor>('SkyAdaptor').to(SkyAdaptor).inSingletonScope();
+
 
 container.bind<ISceneProvider>('SceneProvider').toService('SceneAdaptor');
 container.bind<ICameraProvider>('CameraProvider').toService('RendererAdaptor');
+container.bind<ICameraProvider>('SkyProvider').toService('SkyAdaptor');
 
 container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("store");
 
@@ -45,6 +49,7 @@ container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("event");
 
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
 container.bind<ISystem>('System').toService('SceneAdaptor');
+container.bind<ISystem>('System').toService('SkyProvider');
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();
