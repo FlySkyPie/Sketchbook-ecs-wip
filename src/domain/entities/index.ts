@@ -19,11 +19,8 @@ import type { InputReceiverUpdate } from "../events/input-receiver-update";
 
 import type { ControlParamsComponent } from "../components/control-parms";
 
-interface BaseEntity {
+export interface BaseEntity {
     controlParams?: ControlParamsComponent;
-
-    eventKind?: undefined;
-    eventPaylod?: undefined;
 }
 
 export type EventEntity =
@@ -46,6 +43,9 @@ export type EventEntity =
     | UpdateMouseSensitivity
     | UpdateDebugPhysics;
 
+/**
+ * @deprecated Use the `Entity` from `infrastructure` instead.
+ */
 export type Entity =
     Partial<BaseEntity> &
     Partial<EventEntity>;
