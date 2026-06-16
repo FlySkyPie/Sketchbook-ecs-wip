@@ -285,6 +285,11 @@ export class World
 						// Legacy way
 						// this.registerUpdatable(new Ocean(child, this));
 
+						const worldPosition = new THREE.Vector3();
+						child.updateWorldMatrix(true, false);
+        				child.getWorldPosition(worldPosition);
+						child.position.copy(worldPosition)
+
 						this.event.add({
 							eventKind:'legacy-create-ocean',
 							eventPaylod:child.toJSON(),
