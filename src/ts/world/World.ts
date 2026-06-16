@@ -110,7 +110,7 @@ export class World
 		// Load scene if path is supplied
 		if (worldScenePath !== undefined)
 		{
-			let loadingManager = new LoadingManager(this, this.event);
+			let loadingManager = new LoadingManager(this.event);
 			loadingManager.onFinishedCallback = () =>
 			{
 				this.update(1, 1);
@@ -363,7 +363,7 @@ export class World
 		this.clearEntities();
 
 		// Launch default scenario
-		if (!loadingManager) loadingManager = new LoadingManager(this, this.event);
+		if (!loadingManager) loadingManager = new LoadingManager(this.event);
 		for (const scenario of this.scenarios) {
 			if (scenario.id === scenarioID || scenario.spawnAlways) {
 				scenario.launch(loadingManager, this);

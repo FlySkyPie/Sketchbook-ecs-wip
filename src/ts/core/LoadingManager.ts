@@ -3,25 +3,21 @@ import { World as Store } from 'miniplex';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import Swal from 'sweetalert2';
 
-import type { EventEntity } from '../../domain/entities';
+import type { EventEntity } from '../../domain/events';
 
 import { LoadingTrackerEntry } from './LoadingTrackerEntry';
 import { Scenario } from '../world/Scenario';
-import { World } from '../world/World';
 
 export class LoadingManager {
 	public firstLoad: boolean = true;
-	public onFinishedCallback: () => void;
+	public onFinishedCallback: (() => void) | undefined;
 
-	private world: World;
 	private gltfLoader: GLTFLoader;
 	private loadingTracker: LoadingTrackerEntry[] = [];
 
-	constructor(world: World, private event: Store<EventEntity>,) {
-		this.world = world;
+	constructor(private event: Store<EventEntity>,) {
 		this.gltfLoader = new GLTFLoader();
 
-		this.world.setTimeScale(0);
 		this.event.add({ eventKind: 'hud-visible', eventPaylod: false })
 		this.event.add({ eventKind: 'loading-screen-visible', eventPaylod: true })
 	}
@@ -44,14 +40,14 @@ export class LoadingManager {
 			});
 	}
 
-	public addLoadingEntry(path: string): LoadingTrackerEntry {
+	private addLoadingEntry(path: string): LoadingTrackerEntry {
 		let entry = new LoadingTrackerEntry(path);
 		this.loadingTracker.push(entry);
 
 		return entry;
 	}
 
-	public doneLoading(trackerEntry: LoadingTrackerEntry): void {
+	private doneLoading(trackerEntry: LoadingTrackerEntry): void {
 		trackerEntry.finished = true;
 		trackerEntry.progress = 1;
 
@@ -70,34 +66,17 @@ export class LoadingManager {
 	public createWelcomeScreenCallback(scenario: Scenario): void {
 		if (this.onFinishedCallback === undefined) {
 			this.onFinishedCallback = () => {
-				this.world.update(1, 1);
-
 				Swal.fire({
 					title: scenario.descriptionTitle,
 					html: scenario.descriptionContent,
 					confirmButtonText: 'Play',
 					buttonsStyling: false,
 					onClose: () => {
-						this.world.setTimeScale(1);
 						this.event.add({ eventKind: 'hud-visible', eventPaylod: true })
 					}
 				});
 			};
 		}
-	}
-
-	private getLoadingPercentage(): number {
-		let done = true;
-		let total = 0;
-		let finished = 0;
-
-		for (const item of this.loadingTracker) {
-			total++;
-			finished += item.progress;
-			if (!item.finished) done = false;
-		}
-
-		return (finished / total) * 100;
 	}
 
 	private isLoadingDone(): boolean {
