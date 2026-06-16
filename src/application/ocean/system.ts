@@ -70,7 +70,7 @@ export class OceanSystem implements ISystem {
         for (const { threeShaderMaterial } of this.oceanQuery) {
             threeShaderMaterial.uniforms.cameraPos.value.copy(this.cameraProvider.camera.position);
             threeShaderMaterial.uniforms.lightDir.value.copy(new Vector3().copy(this.skyProvider.sunPosition).normalize());
-            threeShaderMaterial.uniforms.iGlobalTime.value = time;
+            threeShaderMaterial.uniforms.iGlobalTime.value = time * 0.001;
         }
     }
     public dispose(): Promise<void> | void {/** Not Behavior */ }

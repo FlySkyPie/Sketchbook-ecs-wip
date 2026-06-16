@@ -264,6 +264,14 @@ export class World
 
 	public loadScene(loadingManager: LoadingManager, gltf: GLTF): void
 	{
+		/**
+		 * In legacy implementation would directly using the loaded instance,
+		 * but during refactoring, the process need to decoupling with events to move logics
+		 * into ECS.
+		 * Those object would be remove for now, until the asset loader logics also been migrate to ECS as well.
+		 */
+		const targetsToRemove:THREE.Object3D[] = [];
+
 		gltf.scene.traverse((child) => {
 			if (child.hasOwnProperty('userData'))
 			{
@@ -280,7 +288,8 @@ export class World
 						this.event.add({
 							eventKind:'legacy-create-ocean',
 							eventPaylod:child.toJSON(),
-						})
+						});
+						targetsToRemove.push(child);
 					}
 				}
 
@@ -325,6 +334,9 @@ export class World
 					}
 				}
 			}
+		});
+		targetsToRemove.forEach((child) => {
+			child.parent?.remove(child);
 		});
 
 		this.sceneProvider.graphicsWorld.add(gltf.scene);
