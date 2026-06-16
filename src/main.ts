@@ -18,6 +18,7 @@ import { LoadingScreenSystem } from "./application/systems/loading-screen";
 import { HudSystem } from "./application/systems/hud";
 import { DatMenuSystem } from "./application/systems/dat-menu";
 import { InputSystem } from "./application/systems/input";
+import { OceanSystem } from "./application/ocean/system";
 
 import { SceneAdaptor } from "./application/oop-adaptor/scene";
 import { RendererAdaptor } from "./application/oop-adaptor/renderer";
@@ -50,6 +51,7 @@ container.bind<Store>("Store").to(Store).inSingletonScope().whenNamed("event");
 container.bind<ISystem>('System').to(PreSystem).inSingletonScope();
 container.bind<ISystem>('System').toService('SceneAdaptor');
 container.bind<ISystem>('System').toService('SkyProvider');
+container.bind<ISystem>('System').to(OceanSystem).inSingletonScope();
 container.bind<ISystem>('System').to(LoadingScreenSystem).inSingletonScope();
 container.bind<ISystem>('System').to(HudSystem).inSingletonScope();
 container.bind<ISystem>('System').to(DatMenuSystem).inSingletonScope();

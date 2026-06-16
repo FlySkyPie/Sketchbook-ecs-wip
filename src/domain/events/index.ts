@@ -16,8 +16,10 @@ import type { InputMouseMove } from "./input-mouse-move";
 import type { InputMouseWheel } from "./input-mouse-wheel";
 import type { InputReceiverInit } from "./input-receiver-init";
 import type { InputReceiverUpdate } from "./input-receiver-update";
+import type { LegacyCreateOcean } from "./legacy-create-ocean";
 
 export type EventEntity =
+    | LegacyCreateOcean
     | DisplayAlert
     | InputKeyboard
     | InputMouseButton

@@ -2,7 +2,8 @@ import { World as Store } from 'miniplex';
 import { inject, injectable, named } from 'inversify';
 
 import type { ISystem } from "../../domain/interfaces/system";
-import type { Entity } from '../../domain/entities';
+
+import type { Entity } from "../../infrastructure/entities";
 
 /**
  * A system template.

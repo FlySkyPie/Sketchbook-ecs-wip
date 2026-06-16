@@ -8,7 +8,8 @@ import type { ISceneProvider } from '../interfaces/scene-provider';
 import type { ICameraProvider } from '../interfaces/camera-provider';
 
 import { World } from "../../ts/world/World";
-import { Entity, EventEntity } from '../../domain/entities';
+import { Entity } from '../../domain/entities';
+import { EventEntity } from '../../domain/events';
 
 
 /**

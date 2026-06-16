@@ -31,6 +31,7 @@ export class Ocean implements IUpdatable
 
 	public update(timeStep: number): void
 	{
+		console.log(timeStep)
 		this.material.uniforms.cameraPos.value.copy(this.world.cameraProvider.camera.position);
 		this.material.uniforms.lightDir.value.copy(new THREE.Vector3().copy(this.world.skyProvider.sunPosition).normalize());
 		this.material.uniforms.iGlobalTime.value += timeStep;

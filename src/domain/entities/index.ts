@@ -23,6 +23,9 @@ export interface BaseEntity {
     controlParams?: ControlParamsComponent;
 }
 
+/**
+ * @deprecated Use `domain/events` instead.
+ */
 export type EventEntity =
     | DisplayAlert
     | InputKeyboard

@@ -12,4 +12,6 @@ export interface ThreeEntity {
     sphericalAngle?: { theta: number, phi: number };
 
     threeHemisphereLight?: HemisphereLight;
+
+    isOcean?: true;
 };

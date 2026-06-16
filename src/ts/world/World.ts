@@ -5,7 +5,7 @@ import { World as Store } from 'miniplex';
 
 import { CameraOperator } from '../core/CameraOperator';
 
-import type { EventEntity } from '../../domain/entities';
+import type { EventEntity } from '../../domain/events';
 
 import { Detector } from '../../lib/utils/Detector';
 import { CannonDebugRenderer } from '../../lib/cannon/CannonDebugRenderer';
@@ -274,7 +274,13 @@ export class World
 
 					if (child.material.name === 'ocean')
 					{
-						this.registerUpdatable(new Ocean(child, this));
+						// Legacy way
+						// this.registerUpdatable(new Ocean(child, this));
+
+						this.event.add({
+							eventKind:'legacy-create-ocean',
+							eventPaylod:child.toJSON(),
+						})
 					}
 				}
 
