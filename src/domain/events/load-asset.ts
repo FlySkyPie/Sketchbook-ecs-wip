@@ -1,4 +1,7 @@
 export interface LoadAsset {
     eventKind: 'load-asset',
-    eventPaylod: string;
+    eventPaylod: {
+        path: string;
+        type?: 'character' | 'vehicle' | 'scene';
+    };
 };

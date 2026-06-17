@@ -11,6 +11,8 @@ import type { Entity } from "../../infrastructure/entities";
 import type { ILoadingProvider } from '../interfaces/loading-provider';
 import type { AssetEntity } from '../../infrastructure/entities/asset';
 
+import { LoadingUtils } from './loading-utils';
+
 @injectable()
 export class LoadingAdaptor implements ISystem, ILoadingProvider {
     private gltfLoader: GLTFLoader;
@@ -29,7 +31,7 @@ export class LoadingAdaptor implements ISystem, ILoadingProvider {
         this.loadingQuery = store.with('url', 'loadingStatus').without('isBatchChecked');
     }
     public loadGLTF(path: string, onLoadingFinished: (gltf: GLTF) => void): void {
-        this.event.add({ eventKind: 'load-asset', eventPaylod: path });
+        this.event.add({ eventKind: 'load-asset', eventPaylod: { path } });
         this.gltfLoader.load(path,
             (gltf) => {
                 onLoadingFinished(gltf);
@@ -50,11 +52,14 @@ export class LoadingAdaptor implements ISystem, ILoadingProvider {
     public update(time: number, delta: number): void {
         const updated = new Map<string, AssetEntity>()
         for (const event of this.eventQuery) {
-            if (event.eventKind === 'load-asset') {
-                this.store.add({
-                    url: event.eventPaylod,
+            if (LoadingUtils.isLoadAsset(event)) {
+                const entity = this.store.add({
+                    url: event.eventPaylod.path,
                     loadingStatus: 'loading',
                 });
+                if (event.eventPaylod.type) {
+                    this.store.addComponent(entity, 'assetType', event.eventPaylod.type);
+                }
             }
             if (event.eventKind === 'load-asset-done') {
                 updated.set(event.eventPaylod, {
