@@ -11,7 +11,7 @@ export class Scenario
 	public name: string;
 	public spawnAlways: boolean = false;
 	public default: boolean = false;
-	public world: World;
+	// public world: World;
 	public descriptionTitle: string;
 	public descriptionContent: string;
 	
@@ -20,10 +20,10 @@ export class Scenario
 	private invisible: boolean = false;
 	private initialCameraAngle: number;
 
-	constructor(root: THREE.Object3D, world: World, sceneProvider: ISceneProvider,)
+	constructor(root: THREE.Object3D, sceneProvider: ISceneProvider,)
 	{
 		this.rootNode = root;
-		this.world = world;
+		// this.world = world;
 		this.id = root.name;
 
 		// Scenario
@@ -95,12 +95,12 @@ export class Scenario
 		});
 	}
 
-	public createLaunchLink(): void
+	private createLaunchLink(): void
 	{
-		this.world.params[this.name] = () =>
-		{
-			this.world.launchScenario(this.id);
-		};
+		// this.world.params[this.name] = () =>
+		// {
+		// 	this.world.launchScenario(this.id);
+		// };
 		/**
 		 * @todo Refactoring the feature to work with `DatMenuSystem`.
 		*/

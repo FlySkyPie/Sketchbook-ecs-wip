@@ -274,9 +274,6 @@ export class World
 
 					if (child.material.name === 'ocean')
 					{
-						// Legacy way
-						// this.registerUpdatable(new Ocean(child, this));
-
 						const worldPosition = new THREE.Vector3();
 						child.updateWorldMatrix(true, false);
         				child.getWorldPosition(worldPosition);
@@ -327,7 +324,7 @@ export class World
 
 					if (child.userData.data === 'scenario')
 					{
-						this.scenarios.push(new Scenario(child, this,this.sceneProvider));
+						this.scenarios.push(new Scenario(child, this.sceneProvider));
 					}
 				}
 			}
@@ -339,7 +336,7 @@ export class World
 		this.sceneProvider.graphicsWorld.add(gltf.scene);
 
 		// Launch default scenario
-		let defaultScenarioID: string;
+		let defaultScenarioID: string|undefined;
 		for (const scenario of this.scenarios) {
 			if (scenario.default) {
 				defaultScenarioID = scenario.id;
