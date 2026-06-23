@@ -1,18 +1,24 @@
 <p align="center">
 	<a href="https://jblaha.art/sketchbook/latest"><img src="./docs/img/thumbnail.png"></a>
 	<br>
-	<a href="https://jblaha.art/sketchbook/latest">Live demo</a>
-	<br>
 </p>
 
-# Final update (20. Feb 2023)
+# 📒 Sketchbook ECS (WIP)
 
-As I have no more interest in developing this project, it comes to a conclusion. In order to remain honest about the true state of the project, I am archiving this repository.
+[Sketchbook](https://github.com/swift502/Sketchbook) is greate Three.js project, but it's based on classic OOP architecture, which have heavy coupling issue and have very high risk things would broken when adding new feature.
 
-- If you wish to modify Sketchbook feel free to fork it.
-- To see if someone is currently maintaining a fork, check out the [Network Graph](https://github.com/swift502/Sketchbook/network).
+Thus I trying refactoring it into ECS (Entity-Component-System).
 
-# 📒 Sketchbook
+## TODO
+
+- [x] Replace Cannon.js with Cannon-es.
+- [x] Replace Webpack with Vite.
+- [ ] Decoupling the OOP implementation with IoC.
+- [ ] Refacotring implementation into ECS.
+- [ ] Update Three.js.
+- [ ] Replace Cannon-es with rapier.
+
+# Original Readme
 
 Simple web based game engine built on [three.js](https://github.com/mrdoob/three.js) and [cannon.js](https://github.com/schteppe/cannon.js) focused on third-person character controls and related gameplay mechanics.
 
